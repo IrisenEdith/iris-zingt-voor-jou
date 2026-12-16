@@ -4,9 +4,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>IRIS | Verhalen in Muziek – Voor Jou</title>
-<meta name="description" content="IRIS is het muziekproject van Iris Duym. Warme, emotionele Nederlandstalige muziek over liefde, hoop en verbondenheid. Verhalen in muziek, voor jou."/>
+<meta name="description" content="IRIS is het muziekproject van Iris Duym. Warme, emotionele muziek over liefde, hoop en verbondenheid, in het Nederlands en het Engels. Verhalen in muziek, voor jou."/>
 <meta name="google-site-verification" content="yGPInH-UiheqrLcqIt8X22y7MHrdh4Y4TlYEhwvzbow" />
-<meta name="keywords" content="IRIS, Iris Duym, Nederlandstalige muziek, tekstschrijver, AI-muziek, België, Verhalen in Muziek, emotionele muziek, ballads"/>
+<meta name="keywords" content="IRIS, Iris Duym, Nederlandstalige muziek, Engelstalige muziek, tekstschrijver, AI-muziek, België, Verhalen in Muziek, emotionele muziek, ballads"/>
 <meta name="author" content="Iris Duym"/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://irisduym.be/"/>
@@ -15,16 +15,16 @@
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://irisduym.be/"/>
 <meta property="og:title" content="IRIS | Verhalen in Muziek – Voor Jou"/>
-<meta property="og:description" content="Warme, emotionele Nederlandstalige muziek over liefde, hoop en verbondenheid. Verhalen in muziek, voor jou."/>
-<meta property="og:image" content="https://irisduym.be/assets/hero-malta-sunset.webp"/>
+<meta property="og:description" content="Warme, emotionele muziek over liefde, hoop en verbondenheid, in het Nederlands en het Engels. Verhalen in muziek, voor jou."/>
+<meta property="og:image" content="https://irisduym.be/assets/og/irisduym.jpg"/>
 <meta property="og:locale" content="nl_BE"/>
 <meta property="og:site_name" content="IRIS"/>
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="IRIS | Verhalen in Muziek – Voor Jou"/>
-<meta name="twitter:description" content="Warme, emotionele Nederlandstalige muziek over liefde, hoop en verbondenheid."/>
-<meta name="twitter:image" content="https://irisduym.be/assets/hero-malta-sunset.webp"/>
+<meta name="twitter:description" content="Warme, emotionele muziek over liefde, hoop en verbondenheid, in het Nederlands en het Engels."/>
+<meta name="twitter:image" content="https://irisduym.be/assets/og/irisduym.jpg"/>
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 44'><line x1='18' y1='44' x2='18' y2='22' stroke='%23f3bc78' stroke-width='1.5'/><path d='M18 34 C12 30 8 24 10 18 C13 22 16 28 18 34Z' fill='%23f3bc78' opacity='0.5'/><path d='M18 34 C24 30 28 24 26 18 C23 22 20 28 18 34Z' fill='%23f3bc78' opacity='0.5'/><path d='M18 22 C15 16 14 10 18 4 C22 10 21 16 18 22Z' fill='%23f3bc78'/><path d='M18 20 C13 17 7 15 4 10 C8 9 14 13 18 20Z' fill='%23f3bc78' opacity='0.85'/><path d='M18 20 C23 17 29 15 32 10 C28 9 22 13 18 20Z' fill='%23f3bc78' opacity='0.85'/></svg>"/>
@@ -37,10 +37,10 @@
   "@type": "MusicGroup",
   "name": "IRIS",
   "alternateName": "Iris Duym",
-  "description": "IRIS is het muziekproject van Iris Duym. Warme, emotionele Nederlandstalige muziek over liefde, hoop en verbondenheid.",
+  "description": "IRIS is het muziekproject van Iris Duym. Warme, emotionele muziek over liefde, hoop en verbondenheid, in het Nederlands en het Engels.",
   "url": "https://irisduym.be/",
-  "image": "https://irisduym.be/assets/hero-malta-sunset.webp",
-  "genre": ["Pop", "Nederlandstalige muziek", "Ballad"],
+  "image": "https://irisduym.be/assets/og/irisduym.jpg",
+  "genre": ["Pop", "Ballad"],
   "foundingLocation": {
     "@type": "Place",
     "name": "België"
@@ -53,7 +53,7 @@
 }
 </script>
 <!-- Preload LCP hero image -->
-<link rel="preload" as="image" href="assets/hero-malta-sunset.webp" fetchpriority="high"/>
+<link rel="preload" as="image" href="assets/iris-hero.webp" imagesrcset="assets/iris-hero-mobile.webp 640w, assets/iris-hero.webp 1000w" imagesizes="(min-width:1024px) 48vw, 100vw" fetchpriority="high"/>
 <!-- Preconnect for faster font loading -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -98,6 +98,7 @@
   }
   .hero-overlay { display: none; }
   .hero-bottom-fade {
+    display: none;
     position: absolute;
     bottom: 0;
     left: 0;
@@ -107,6 +108,13 @@
     z-index: 3;
     pointer-events: none;
   }
+  /* Hero: portret rechts, tekst links op crème (desktop). Mobiel: zie hieronder */
+  .hero-text h1 { color: #2b1d10 !important; }
+  .hero-text > p { color: #5a4a38 !important; }
+  @media (min-width: 1024px) {
+    .hero-bg { min-height: 100vh; }
+    .hero-photo { inset: 0 0 0 auto; width: 48%; object-position: 50% 28%; }
+  }
   @media (max-width: 1023px) {
     .hero-overlay {
       background:
@@ -114,6 +122,11 @@
         linear-gradient(to top, #faf6ef 0%, transparent 12%);
     }
     .hero-photo { object-position: 65% top; }
+    /* Mobiel: foto bovenaan, tekst eronder, zodat de tekst nooit over het gezicht staat */
+    .hero-bg { display: block !important; min-height: 0 !important; padding-top: 64px; background: #faf6ef; }
+    .hero-photo { position: relative; inset: auto; display: block; width: 100%; height: 60vh; max-height: 560px; object-position: 50% 25%; }
+    .hero-bottom-fade { display: none; }
+    .hero-text-wrap { padding-top: 2rem !important; padding-bottom: 3.5rem !important; }
   }
   .music-card-img { transition: transform 0.8s cubic-bezier(0.22,1,0.36,1); }
   .music-card:hover .music-card-img { transform: scale(1.08); }
@@ -327,11 +340,11 @@
 <div class="page active" id="page-home">
   <!-- Hero -->
   <section class="hero-bg relative w-full min-h-screen flex items-start lg:items-center overflow-hidden">
-    <img src="assets/hero-malta-sunset.webp" srcset="assets/hero-malta-sunset-mobile.webp 640w, assets/hero-malta-sunset.webp 1376w" sizes="100vw" alt="" class="hero-photo" aria-hidden="true" width="1376" height="768" fetchpriority="high" loading="eager"/>
+    <img src="assets/iris-hero.webp" srcset="assets/iris-hero-mobile.webp 640w, assets/iris-hero.webp 1000w" sizes="(min-width:1024px) 48vw, 100vw" alt="Portret van Iris Duym in een bruine pet en jas" class="hero-photo" width="1000" height="1334" fetchpriority="high" loading="eager"/>
     <div class="hero-overlay absolute inset-0"></div>
     <div class="hero-bottom-fade"></div>
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16 pb-20 pt-28 lg:pt-0 lg:pb-0 lg:flex lg:items-center">
-      <div class="lg:max-w-[42%]">
+    <div class="hero-text-wrap relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16 pb-20 pt-28 lg:pt-0 lg:pb-0 lg:flex lg:items-center">
+      <div class="hero-text lg:max-w-[42%]">
       <p class="text-sm lg:text-base font-bold uppercase tracking-[0.3em] mb-5" style="color:#f5ead8;">Welkom bij Iris</p>
       <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.05] mb-4" style="color:#ffffff;">
         Jouw liefde.<br/>Mijn thuis.<br/>Ons verhaal.
@@ -340,7 +353,7 @@
         <span class="voor-jou" style="font-size: clamp(3rem, 8vw, 6rem); line-height:1;">Voor Jou</span>
       </div>
       <div class="w-12 h-[2px] mb-6" style="background:#b8860b;"></div>
-      <p class="text-lg mb-10 max-w-md" style="color:#e8d8c4;">Muziek die raakt, verhalen die blijven.<br/>Van hart tot hart.</p>
+      <p class="text-lg mb-10 max-w-md" style="color:#e8d8c4;">Liedjes over liefde, thuiskomen en jezelf durven zijn.<br/>De woorden schrijf ik zelf.</p>
       <button onclick="playSong('dit-ben-ik')" class="inline-flex items-center gap-3 bg-primary text-on-primary px-8 py-4 font-bold uppercase text-sm tracking-widest gold-glow hover:brightness-110 transition-all active:scale-95 rounded-sm">
         <span class="material-symbols-outlined text-lg" style="font-variation-settings:'FILL' 1;">play_arrow</span>
         Luister naar mijn eerste single
@@ -495,7 +508,19 @@
       <div class="overflow-hidden">
         <div id="nieuws-track" class="flex gap-8 transition-transform duration-500 ease-in-out">
 
-          <!-- Bericht 1 - nieuwste eerst -->
+          <!-- Bericht 0 - nieuwste eerst: I Choose You Again -->
+          <article class="nieuws-card bg-surface-container border border-outline-variant/20 rounded-2xl p-8 flex flex-col gap-4 hover:border-primary/30 transition-colors shrink-0">
+            <time class="text-xs uppercase tracking-widest text-primary/70 font-bold">December 2026</time>
+            <h3 class="font-serif text-2xl text-on-surface leading-snug">Nieuwe single: I Choose You Again</h3>
+            <img src="assets/i-choose-you-again.webp" alt="Cover van I Choose You Again - IRIS" class="w-full rounded-xl shadow-md object-cover" loading="lazy" width="800" height="800"/>
+            <p class="text-on-surface-variant leading-relaxed flex-1">De achtste single van IRIS is er: "I Choose You Again". Dit keer in het Engels. Een liefdesliedje over iemand blijven kiezen, in zon en in regen, bij elk begin en elk einde. De woorden zijn van mij. Muziek en stem komen van AI, zoals altijd bij IRIS.</p>
+            <button onclick="playSong('i-choose-you-again')" class="self-start text-sm font-bold text-primary uppercase tracking-widest hover:underline flex items-center gap-2">
+              <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1;">play_arrow</span>
+              Luister naar I Choose You Again
+            </button>
+          </article>
+
+          <!-- Bericht 1 -->
           <article class="nieuws-card bg-surface-container border border-outline-variant/20 rounded-2xl p-8 flex flex-col gap-4 hover:border-primary/30 transition-colors shrink-0">
             <time class="text-xs uppercase tracking-widest text-primary/70 font-bold">Augustus 2026</time>
             <h3 class="font-serif text-2xl text-on-surface leading-snug">Achter de schermen: Hoe ontstaat een nummer?</h3>
@@ -522,20 +547,6 @@
                 Beluister "Vrij" van Femke
               </a>
             </div>
-          </article>
-
-          <!-- Bericht 3 -->
-          <article class="nieuws-card bg-surface-container border border-outline-variant/20 rounded-2xl p-8 flex flex-col gap-4 hover:border-primary/30 transition-colors shrink-0">
-            <time class="text-xs uppercase tracking-widest text-primary/70 font-bold">Juni 2026</time>
-            <h3 class="font-serif text-2xl text-on-surface leading-snug">irisduym.be is live, dankzij NovaDesign</h3>
-            <p class="text-on-surface-variant leading-relaxed">IRIS heeft nu een eigen thuis op het web. De website werd met veel zorg en passie gebouwd door <strong class="text-on-surface">NovaDesign</strong>. Het resultaat? Een warme, filmische plek die perfect bij de muziek van IRIS past. Heel erg bedankt!</p>
-            <a href="https://novadesign.iris-duym.workers.dev/" target="_blank" rel="noopener">
-              <img src="assets/screenshot-novadesign.webp" alt="Screenshot NovaDesign website" class="w-full rounded-xl shadow-md hover:opacity-90 transition-opacity" loading="lazy" width="1967" height="1203"/>
-            </a>
-            <a href="https://novadesign.iris-duym.workers.dev/" target="_blank" rel="noopener" class="self-start text-sm font-bold text-primary uppercase tracking-widest hover:underline flex items-center gap-2">
-              <span class="material-symbols-outlined text-base">open_in_new</span>
-              Ontdek NovaDesign
-            </a>
           </article>
 
           <!-- Bericht 4 -->
@@ -650,38 +661,20 @@
     </div>
   </section>
 
-  <!-- Sponsors -->
-  <section class="py-16 px-6 lg:px-16 bg-primary/5 reveal">
-    <div class="max-w-4xl mx-auto text-center">
-      <p class="text-xs font-bold uppercase tracking-[0.25em] text-primary/60 mb-3">Trots ondersteund door</p>
-      <h3 class="font-serif text-2xl text-on-surface mb-10">Onze sponsors</h3>
-      <div class="flex flex-wrap items-center justify-center gap-12 lg:gap-20">
-        <a href="https://novadesign.iris-duym.workers.dev/" target="_blank" rel="noopener" class="group flex flex-col items-center gap-3 opacity-80 hover:opacity-100 transition-all hover:scale-105">
-          <img src="assets/logo-novadesign.webp" alt="NovaDesign" class="h-16 object-contain" width="3370" height="1248"/>
-          <span class="text-xs uppercase tracking-widest text-on-surface-variant/60 group-hover:text-primary transition-colors">Web &amp; Design</span>
-        </a>
-        <a href="https://ifixit-be.netlify.app/" target="_blank" rel="noopener" class="group flex flex-col items-center gap-3 opacity-80 hover:opacity-100 transition-all hover:scale-105">
-          <img src="assets/logo-ifixit.webp" alt="IfixIT" class="h-16 object-contain" width="857" height="330"/>
-          <span class="text-xs uppercase tracking-widest text-on-surface-variant/60 group-hover:text-primary transition-colors">IT &amp; Reparatie</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- Bio teaser -->
   <section class="py-24 bg-surface-container-lowest reveal">
     <div class="max-w-7xl mx-auto px-6 lg:px-16">
       <div class="grid lg:grid-cols-2 gap-14 items-center">
         <div class="relative">
-          <img src="assets/iris-playing.webp" alt="Iris Duym aan de AI-synthesizer" class="w-full aspect-[4/5] object-cover rounded-2xl shadow-2xl" loading="lazy" width="848" height="1264"/>
+          <img src="assets/iris-over-mij.webp" alt="Portret van Iris Duym met een zilveren ketting, in zacht licht bij een raam" class="w-full aspect-[4/5] object-cover rounded-2xl shadow-2xl" loading="lazy" width="900" height="1125"/>
           <div class="absolute -bottom-5 -right-5 w-28 h-28 border-b-2 border-r-2 border-primary hidden lg:block rounded-br-2xl"></div>
         </div>
         <div>
-          <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-5 block">De Storyteller</span>
-          <h2 class="font-serif text-4xl lg:text-5xl text-on-surface mb-8 leading-tight">De magie van klank, de essentie van het moment.</h2>
-          <p class="text-on-surface-variant text-lg leading-relaxed mb-8">IRIS is een creatief muziekproject waarin verhalen, emotie en moderne technologie samenkomen. Achter IRIS staat Iris Duym, een verhalenverteller die thema's als liefde en zelfontdekking vertaalt naar unieke composities.</p>
+          <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-5 block">Over IRIS</span>
+          <h2 class="font-serif text-4xl lg:text-5xl text-on-surface mb-8 leading-tight">Ik schrijf de woorden. AI geeft ze een stem.</h2>
+          <p class="text-on-surface-variant text-lg leading-relaxed mb-8">IRIS is mijn muziekproject. Ik, Iris Duym, schrijf alle teksten zelf, over liefde, zelfontdekking en thuiskomen. De muziek en de zang maakt AI, op basis van mijn woorden en mijn keuzes.</p>
           <div class="h-px w-full bg-outline-variant/30 my-8"></div>
-          <p class="font-serif text-2xl text-on-surface italic leading-relaxed">"Muziek componeren is de kortste weg van mijn beleving naar jouw hart."</p>
+          <p class="font-serif text-2xl text-on-surface italic leading-relaxed">"Ik slijp soms weken aan een nummer, tot het écht goed voelt."</p>
           <button onclick="showPage('bio')" class="mt-8 text-primary text-xs uppercase tracking-widest border-b border-primary/40 pb-1 hover:border-primary transition-all">Lees meer over Iris →</button>
         </div>
       </div>
@@ -720,7 +713,10 @@
   <!-- Newsletter -->
   <section class="py-28 px-6 lg:px-16 bg-primary/5 reveal">
     <div class="max-w-4xl mx-auto flex flex-col lg:flex-row items-center gap-10">
-      <img src="assets/iris-mascotte-roept.webp" alt="Sunny met megafoon" style="height:240px; width:auto;" class="object-contain drop-shadow-lg shrink-0"/>
+      <button type="button" onclick="document.getElementById('sunny-audio').play()" class="shrink-0 flex flex-col items-center gap-3 group" aria-label="Klik om Sunny te horen">
+        <img src="assets/iris-mascotte-roept.webp" alt="Sunny met megafoon" style="height:240px; width:auto;" class="object-contain drop-shadow-lg group-hover:scale-105 transition-transform duration-500"/>
+        <span class="text-xs uppercase tracking-widest text-on-surface-variant/60 group-hover:text-primary transition-colors">Klik op Sunny om hem te horen</span>
+      </button>
       <div class="text-center lg:text-left flex-1">
         <span class="text-xs font-bold uppercase tracking-[0.25em] text-on-surface-variant/60 mb-5 block">Iris – Music creator</span>
         <h2 class="font-serif text-4xl lg:text-5xl text-primary mb-6 text-glow">Blijf dichtbij</h2>
@@ -741,7 +737,7 @@
           <div class="font-serif text-4xl text-primary tracking-widest text-glow mb-2">IRIS</div>
           <p class="font-serif text-on-surface text-lg mb-1">Verhalen in Muziek.</p>
           <p class="font-serif text-on-surface text-lg mb-6">Voor Jou.</p>
-          <p class="font-serif text-on-surface-variant text-xl lg:text-2xl italic lg:whitespace-nowrap leading-relaxed">"Sommige verhalen worden niet geschreven. Ze worden gezongen."</p>
+          <p class="font-serif text-on-surface-variant text-xl lg:text-2xl italic lg:whitespace-nowrap leading-relaxed">"Alle teksten zijn van mij. Muziek en zang komen van AI."</p>
         </div>
         <div class="flex flex-wrap justify-center gap-12 lg:gap-16">
           <div class="flex flex-col gap-3">
@@ -767,7 +763,6 @@
           <p class="text-on-surface-variant/40 text-sm uppercase tracking-widest">© 2026 IRIS STUDIO · Alle rechten voorbehouden</p>
           <a href="mailto:iris@irisduym.be" class="text-primary/80 hover:text-primary text-2xl font-serif transition-colors">iris@irisduym.be</a>
         </div>
-        <p class="text-on-surface-variant/60 text-sm text-center lg:text-right mt-4 border-t border-on-surface-variant/10 pt-4">Website gebouwd door <a href="https://novadesign.iris-duym.workers.dev/" target="_blank" rel="noopener" class="font-bold text-primary/80 hover:text-primary transition-colors">NovaDesign</a>. Wil jij ook een unieke website op maat? <a href="mailto:iris@irisduym.be" class="underline hover:text-primary transition-colors">Neem contact op.</a></p>
         <p class="text-on-surface-variant/40 text-xs text-center mt-2"><a href="/transparantie/" class="hover:text-primary transition-colors underline">Transparantie &amp; AI-gebruik</a></p>
       </div>
     </div>
@@ -781,7 +776,7 @@
     <div class="mb-16 text-center">
       <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-3 block">Discografie</span>
       <h2 class="font-serif text-5xl lg:text-6xl text-on-surface mb-4">Alle Composities</h2>
-      <p class="text-on-surface-variant text-lg max-w-xl mx-auto">Verhalen in klank. Klik op een nummer om te luisteren, of zoek het op via je favoriete streamingplatform.</p>
+      <p class="text-on-surface-variant text-lg max-w-xl mx-auto">Klik op een nummer om te luisteren. Bij elk nummer vind je ook de songtekst.</p>
     </div>
 
     <!-- Tracklist -->
@@ -795,9 +790,9 @@
 
     <!-- Over de muziek -->
     <div class="mt-20 mb-16 max-w-3xl">
-      <h3 class="font-serif text-3xl text-on-surface mb-6">Nederlandstalige muziek over liefde en leven</h3>
+      <h3 class="font-serif text-3xl text-on-surface mb-6">Muziek over liefde en leven</h3>
       <div class="space-y-4 text-on-surface-variant text-lg leading-relaxed">
-        <p>IRIS maakt warme, emotionele Nederlandstalige muziek die recht uit het hart komt. Elk nummer is een verhaal over liefde die blijft, over jezelf durven zijn, over thuiskomen na een lange reis.</p>
+        <p>IRIS maakt warme, emotionele muziek die recht uit het hart komt, meestal in het Nederlands en soms in het Engels. Elk nummer is een verhaal over liefde die blijft, over jezelf durven zijn, over thuiskomen na een lange reis.</p>
         <p>De composities zijn geïnspireerd door het dagelijkse leven, door persoonlijke ervaringen en door de stille momenten die niemand ziet maar iedereen kent. Muziek die raakt, niet omdat ze perfect is, maar omdat ze eerlijk is.</p>
         <p>Van de eerste single <strong class="text-on-surface">"Dit ben ik"</strong> over het ontdekken van jezelf, over <strong class="text-on-surface">"Jij bent vrij"</strong>, een krachtig nummer over de moed om jezelf te zijn, tot intieme ballades over liefde en verbondenheid: elk nummer is een nieuw hoofdstuk in hetzelfde boek.</p>
         <p>IRIS schrijft voor iedereen die ooit een liedje hoorde en dacht: <em>"Dit gaat over mij."</em></p>
@@ -931,7 +926,7 @@
     <!-- Bio: foto + tekst -->
     <div class="grid lg:grid-cols-2 gap-16 items-start mb-24">
       <div class="relative">
-        <img src="assets/iris-bio.webp" alt="Iris Duym schrijft muziek" class="w-full rounded-2xl shadow-2xl object-cover" loading="lazy" width="848" height="1264"/>
+        <img src="assets/iris-verhaal.webp" alt="Portret van Iris Duym voor een gouden muur" class="w-full rounded-2xl shadow-2xl object-cover" loading="lazy" width="900" height="1125"/>
         <div class="absolute -bottom-5 -right-5 w-28 h-28 border-b-2 border-r-2 border-primary hidden lg:block rounded-br-2xl"></div>
       </div>
       <div>
@@ -952,7 +947,7 @@
     <!-- Extra bio tekst voor SEO -->
     <div class="mt-16 mb-24 max-w-3xl mx-auto space-y-6 text-on-surface-variant text-lg leading-relaxed">
       <h2 class="font-serif text-3xl text-on-surface mb-6">Wie is IRIS?</h2>
-      <p>IRIS is het muziekproject van <strong class="text-on-surface">Iris Duym</strong>, een Belgische tekstschrijver die emotionele, Nederlandstalige muziek maakt. Iris schrijft alle songteksten zelf; de muzikale uitvoering en zang zijn AI-gegenereerd. Haar nummers zijn geen gewone liedjes, het zijn hoofdstukken uit een persoonlijk dagboek, tot klinken gebracht met een open hart.</p>
+      <p>IRIS is het muziekproject van <strong class="text-on-surface">Iris Duym</strong>, een Belgische tekstschrijver die emotionele muziek maakt, meestal in het Nederlands en soms in het Engels. Iris schrijft alle songteksten zelf; de muzikale uitvoering en zang zijn AI-gegenereerd. Haar nummers zijn geen gewone liedjes, het zijn hoofdstukken uit een persoonlijk dagboek, tot klinken gebracht met een open hart.</p>
       <p>Muziek vond Iris op het moment dat ze zichzelf begon te vinden. Niet als carrière, maar als roeping. Een manier om te zeggen wat woorden alleen niet konden uitdrukken.</p>
       <p>Haar stijl is warm, filmisch en emotioneel. Geïnspireerd door artiesten als <strong class="text-on-surface">André Hazes, Marco Borsato en Clouseau</strong>, muziek die mensen raakt, niet omdat ze ingewikkeld is, maar omdat ze eerlijk is.</p>
       <p>De thema's in haar muziek zijn universeel: liefde, hoop, verlies, thuiskomen, en bovenal de moed om jezelf te zijn. Elk nummer nodigt de luisteraar uit om zijn of haar eigen verhaal erin te herkennen.</p>
@@ -1019,25 +1014,8 @@
   </section>
 </div>
 
-<audio id="sunny-audio" src="assets/sunny-voice.mp3" preload="auto"></audio>
+<audio id="sunny-audio" src="assets/sunny-voice.mp3" preload="none"></audio>
 
-<!-- Sunny Popup -->
-<div id="sunny-popup" style="position:fixed; bottom:100px; right:24px; z-index:999; display:flex; flex-direction:column; align-items:flex-end; gap:8px; opacity:0; transform:translateY(20px); transition:opacity 0.5s ease, transform 0.5s ease; pointer-events:none;">
-  <div style="background:#fff8ee; border:1px solid #c9b89a; border-radius:16px 16px 4px 16px; padding:14px 18px; max-width:220px; box-shadow:0 4px 20px rgba(0,0,0,0.1); position:relative;">
-    <p style="font-family:'Cormorant Garamond', Georgia, serif; font-size:15px; color:#5a4a38; line-height:1.5; margin:0;">"Hoi! Ik ben Sunny. Geniet van de muziek van IRIS? ♡"</p>
-    <button onclick="document.getElementById('sunny-popup').style.opacity='0'; document.getElementById('sunny-popup').style.pointerEvents='none';" style="position:absolute; top:6px; right:10px; background:none; border:none; color:#c9b89a; font-size:16px; cursor:pointer; line-height:1;">×</button>
-  </div>
-  <img src="assets/iris-mascotte-hello.webp" alt="Sunny zwaait hallo" style="height:160px; width:auto; cursor:pointer;" class="drop-shadow-lg" onclick="document.getElementById('sunny-audio').play()" title="Klik om Sunny te horen!"/>
-</div>
-
-<script>
-setTimeout(() => {
-  const popup = document.getElementById('sunny-popup');
-  popup.style.opacity = '1';
-  popup.style.transform = 'translateY(0)';
-  popup.style.pointerEvents = 'auto';
-}, 4000);
-</script>
 
 <!-- Audio Dock -->
 <div class="audio-dock fixed bottom-0 left-0 w-full z-50 glass border-t border-outline-variant/10 px-4 lg:px-8 h-24 flex items-center justify-between gap-4" id="audio-dock">
@@ -1069,7 +1047,87 @@ setTimeout(() => {
 
 <script>
 const songs = [
-  { id: 'jij-bent-mijn-thuis',         title: 'Jij bent mijn thuis',         sub: 'Single',          cover: 'assets/jij-bent-mijn-thuis.webp',              file: 'assets/jij-bent-mijn-thuis.mp3',         spotify: '', youtube: '',
+  { id: 'i-choose-you-again',           title: 'I Choose You Again',           sub: 'Achtste single',  cover: 'assets/i-choose-you-again.webp',               file: 'assets/i-choose-you-again.mp3',          spotify: '', youtube: '',
+    note: `Een liefdesliedje, dit keer in het Engels.\n\nOver iemand blijven kiezen.\nIn zon en in regen, bij elk begin en elk einde.\n\nVoor wie ooit gezegd heeft: ik kies jou, opnieuw en opnieuw.`,
+    lyrics: `There was a time I never knew
+What a heart could lead me to
+Then you came and changed the view
+And suddenly the world felt new
+
+Through every season, every storm
+You became my safe and warm
+And even when the skies turned grey
+Your love would never fade away
+
+And if the stars fell from the sky
+I'd still be standing by your side
+No perfect words, no grand design
+Just your hand forever holding mine
+
+I choose you again, and again, and again
+Through every beginning, through every end
+When the world keeps turning and the years fly by
+I'll be right here, right by your side
+
+I choose you in sunshine, I choose you in rain
+Through all of the laughter, through all of the pain
+If I had a thousand lives to live
+A thousand times, my heart would give
+
+Its love to you
+I'd choose you again
+
+We don't need a perfect life
+Just a little hope, a little light
+The quiet moments, the things we share
+The simple joy of knowing you're there
+
+And when we're older, looking back
+At every road and every track
+I'll see the greatest thing I've found
+Was having you here all around
+
+And if tomorrow feels unknown
+We'll face it, never on our own
+For every road that lies ahead
+I'll walk with you, wherever it leads
+
+I choose you again, and again, and again
+Through every beginning, through every end
+When the world keeps turning and the years fly by
+I'll be right here, right by your side
+
+I choose you in sunshine, I choose you in rain
+Through all of the laughter, through all of the pain
+If I had a thousand lives to live
+A thousand times, my heart would give
+
+Its love to you
+I'd choose you again
+
+And when the lights grow dim
+And the years have changed our skin
+When words are hard to find
+You'll still have this heart of mine
+
+No matter where the road may bend
+You're my beginning and my end
+And if forever had a name
+It would sound just like your name
+
+I choose you again, and again, and again
+Through every beginning, through every end
+When the world keeps turning and the years fly by
+I'll be right here, right by your side
+
+I choose you in sunshine, I choose you in rain
+Through all of the laughter, through all of the pain
+If I had a thousand lives to live
+A thousand times, my heart would give
+
+Its love to you
+I'd choose you again` },
+  { id: 'jij-bent-mijn-thuis',        title: 'Jij bent mijn thuis',         sub: 'Single',          cover: 'assets/jij-bent-mijn-thuis.webp',              file: 'assets/jij-bent-mijn-thuis.mp3',         spotify: '', youtube: '',
     note: `Sommige liedjes schrijf je niet.\nZe schrijven zichzelf, in de stille momenten,\nin de blik van iemand die je echt ziet.\n\nDit nummer is een ode aan een liefde\ndie uitgroeide van gevoel naar belofte.\n\nVoor Edith.\nEn voor alles wat op ons wacht\nop 12 april 2027. 🤍`,
     lyrics: `Ik zocht naar antwoorden in de wind,
 naar een plek waar ik mezelf kon zijn.
@@ -1513,6 +1571,9 @@ const vanAlleMensenIdx = songs.findIndex(s => s.id === 'van-alle-mensen');
 if (vanAlleMensenIdx > 1) songs.splice(1, 0, songs.splice(vanAlleMensenIdx, 1)[0]);
 const alsHetJouIdx = songs.findIndex(s => s.id === 'als-het-jou-niet-was-geweest');
 if (alsHetJouIdx > 2) songs.splice(2, 0, songs.splice(alsHetJouIdx, 1)[0]);
+// Nieuwste single (I Choose You Again) als laatste in de lijst
+const iChooseIdx = songs.findIndex(s => s.id === 'i-choose-you-again');
+if (iChooseIdx > -1 && iChooseIdx < songs.length - 1) songs.push(songs.splice(iChooseIdx, 1)[0]);
 
 let currentIdx = -1;
 const audio = document.getElementById('audio-el');
@@ -1762,7 +1823,7 @@ const footerHTML = `
           <div class="font-serif text-4xl text-primary tracking-widest text-glow mb-2">IRIS</div>
           <p class="font-serif text-on-surface text-lg mb-1">Verhalen in Muziek.</p>
           <p class="font-serif text-on-surface text-lg mb-6">Voor Jou.</p>
-          <p class="font-serif text-on-surface-variant text-xl lg:text-2xl italic lg:whitespace-nowrap leading-relaxed">"Sommige verhalen worden niet geschreven. Ze worden gezongen."</p>
+          <p class="font-serif text-on-surface-variant text-xl lg:text-2xl italic lg:whitespace-nowrap leading-relaxed">"Alle teksten zijn van mij. Muziek en zang komen van AI."</p>
         </div>
       </div>
       <div class="flex flex-wrap justify-center gap-12 lg:gap-16">
@@ -1791,7 +1852,6 @@ const footerHTML = `
         <p class="text-on-surface-variant/60 text-sm uppercase tracking-widest">© 2026 IRIS STUDIO · Alle rechten voorbehouden</p>
         <a href="mailto:iris@irisduym.be" class="text-primary/80 hover:text-primary text-2xl font-serif transition-colors">iris@irisduym.be</a>
       </div>
-      <p class="text-on-surface-variant/60 text-sm text-center lg:text-right mt-4 border-t border-on-surface-variant/10 pt-4">Website gebouwd door <a href="https://novadesign.iris-duym.workers.dev/" target="_blank" rel="noopener" class="font-bold text-primary/80 hover:text-primary transition-colors">NovaDesign</a>. Wil jij ook een unieke website op maat? <a href="mailto:iris@irisduym.be" class="underline hover:text-primary transition-colors">Neem contact op.</a></p>
       <p class="text-on-surface-variant/40 text-xs text-center mt-2"><a href="/transparantie/" class="hover:text-primary transition-colors underline">Transparantie &amp; AI-gebruik</a></p>
     </div>
   </div>
