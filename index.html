@@ -53,7 +53,8 @@
 }
 </script>
 <!-- Preload LCP hero image -->
-<link rel="preload" as="image" href="assets/iris-hero.webp" imagesrcset="assets/iris-hero-mobile.webp 640w, assets/iris-hero.webp 1000w" imagesizes="(min-width:1024px) 48vw, 100vw" fetchpriority="high"/>
+<link rel="preload" as="image" href="assets/iris-hero-zee-mobile.webp" media="(max-width: 1023px)" fetchpriority="high"/>
+<link rel="preload" as="image" href="assets/iris-hero-zee.webp" media="(min-width: 1024px)" fetchpriority="high"/>
 <!-- Preconnect for faster font loading -->
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -109,11 +110,12 @@
     pointer-events: none;
   }
   /* Hero: portret rechts, tekst links op crème (desktop). Mobiel: zie hieronder */
+  .hero-bg picture { display: contents; }
   .hero-text h1 { color: #2b1d10 !important; }
   .hero-text > p { color: #5a4a38 !important; }
   @media (min-width: 1024px) {
     .hero-bg { min-height: 100vh; }
-    .hero-photo { inset: 0 0 0 auto; width: 48%; object-position: 50% 28%; }
+    .hero-photo { inset: 76px 0 0 auto; height: calc(100% - 76px); width: 52%; object-position: 58% 0%; }
   }
   @media (max-width: 1023px) {
     .hero-overlay {
@@ -124,7 +126,7 @@
     .hero-photo { object-position: 65% top; }
     /* Mobiel: foto bovenaan, tekst eronder, zodat de tekst nooit over het gezicht staat */
     .hero-bg { display: block !important; min-height: 0 !important; padding-top: 64px; background: #faf6ef; }
-    .hero-photo { position: relative; inset: auto; display: block; width: 100%; height: 60vh; max-height: 560px; object-position: 50% 25%; }
+    .hero-photo { position: relative; inset: auto; display: block; width: 100%; height: 60vh; max-height: 560px; object-position: 50% 30%; }
     .hero-bottom-fade { display: none; }
     .hero-text-wrap { padding-top: 2rem !important; padding-bottom: 3.5rem !important; }
   }
@@ -340,7 +342,10 @@
 <div class="page active" id="page-home">
   <!-- Hero -->
   <section class="hero-bg relative w-full min-h-screen flex items-start lg:items-center overflow-hidden">
-    <img src="assets/iris-hero.webp" srcset="assets/iris-hero-mobile.webp 640w, assets/iris-hero.webp 1000w" sizes="(min-width:1024px) 48vw, 100vw" alt="Portret van Iris Duym in een bruine pet en jas" class="hero-photo" width="1000" height="1334" fetchpriority="high" loading="eager"/>
+    <picture>
+      <source media="(max-width: 1023px)" srcset="assets/iris-hero-zee-mobile.webp"/>
+      <img src="assets/iris-hero-zee.webp" alt="Iris in een rieten stoel op een klif aan zee bij zonsondergang" class="hero-photo" width="1600" height="1196" fetchpriority="high" loading="eager"/>
+    </picture>
     <div class="hero-overlay absolute inset-0"></div>
     <div class="hero-bottom-fade"></div>
     <div class="hero-text-wrap relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16 pb-20 pt-28 lg:pt-0 lg:pb-0 lg:flex lg:items-center">
