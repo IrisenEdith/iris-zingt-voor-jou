@@ -315,6 +315,57 @@
   footer.sfeer-voet .text-on-surface-variant{color:#b9a98f}
   footer.sfeer-voet [class*="text-on-surface-variant/"]{color:rgba(185,169,143,.7)}
   footer.sfeer-voet [class*="border-outline-variant"]{border-color:rgba(243,188,120,.14)}
+  /* ===== Sfeer voor de andere pagina's: een gekleurde kop die zacht in crème overgaat ===== */
+  :root{--kh:clamp(420px,56vh,500px);--kf:clamp(130px,19vh,170px);
+    --kb:linear-gradient(to top,#faf6ef 0%,rgba(250,246,239,.97) 12%,rgba(250,246,239,.9) 25%,rgba(250,246,239,.76) 40%,rgba(250,246,239,.57) 55%,rgba(250,246,239,.37) 70%,rgba(250,246,239,.18) 85%,rgba(250,246,239,0) 100%)}
+  .sfeer-pagina{background-repeat:no-repeat}
+  .sfeer-pagina .kop{min-height:calc(var(--kh) - 128px)}
+  .sfeer-pagina .kop h2{font-size:clamp(3rem,6.6vw,5.2rem);line-height:1.02}
+  /* muziek: nacht met sterren */
+  #page-muziek.sfeer-pagina{background-image:var(--kb),var(--sterren),radial-gradient(ellipse 60% 55% at 50% 0%,rgba(120,90,200,.22),rgba(120,90,200,0) 70%),linear-gradient(180deg,#0b0f24 0%,#171434 100%);
+    background-size:100% var(--kf),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh),100% var(--kh);
+    background-position:0 calc(var(--kh) - var(--kf)),0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}
+  /* gallery: schemering */
+  #page-gallery.sfeer-pagina{background-image:var(--kb),radial-gradient(ellipse 70% 55% at 50% 105%,rgba(255,140,110,.45),rgba(255,140,110,0) 70%),linear-gradient(180deg,#1b1233 0%,#43224a 60%,#6a3050 100%);
+    background-size:100% var(--kf),100% var(--kh),100% var(--kh);
+    background-position:0 calc(var(--kh) - var(--kf)),0 0,0 0}
+  /* bio: bioscoopbruin met gouden gloed */
+  #page-bio.sfeer-pagina{background-image:var(--kb),radial-gradient(ellipse 60% 60% at 50% 40%,rgba(243,188,120,.2),rgba(243,188,120,0) 70%),linear-gradient(180deg,#120d09 0%,#25170e 100%);
+    background-size:100% var(--kf),100% var(--kh),100% var(--kh);
+    background-position:0 calc(var(--kh) - var(--kf)),0 0,0 0}
+  /* contact: zonsopgang (licht) */
+  #page-contact.sfeer-pagina{background-image:radial-gradient(ellipse 65% 60% at 50% 0%,rgba(255,176,96,.42),rgba(255,176,96,0) 72%),radial-gradient(ellipse 40% 45% at 88% 22%,rgba(243,188,120,.22),rgba(243,188,120,0) 70%);
+    background-size:100% var(--kh),100% var(--kh);background-position:0 0,0 0}
+  #page-muziek .kop .text-on-surface,#page-gallery .kop .text-on-surface,#page-bio .kop .text-on-surface{color:#fdf1e2}
+  #page-muziek .kop .text-on-surface-variant,#page-gallery .kop .text-on-surface-variant,#page-bio .kop .text-on-surface-variant{color:#cdbfd9}
+  #page-muziek .kop .text-primary,#page-gallery .kop .text-primary,#page-bio .kop .text-primary{color:var(--goud)}
+
+  /* muziek: lijst, tekst en YouTube-kaart */
+  #tracklist .rounded-xl{transition:box-shadow .4s ease,background .4s ease}
+  #tracklist .rounded-xl:hover{box-shadow:0 14px 34px rgba(60,30,0,.14)}
+  #page-muziek .tekst-lijn{border-left:2px solid rgba(201,150,15,.55);padding-left:clamp(1rem,2.4vw,2rem)}
+  #page-muziek .sfeer-kaart{color:#d9cfe6;border:1px solid rgba(243,188,120,.25);background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(120,90,200,.25),rgba(120,90,200,0) 70%),linear-gradient(180deg,#0b0f24,#171434);box-shadow:0 0 90px rgba(243,188,120,.18),0 26px 60px rgba(11,15,36,.45)}
+  #page-muziek .sfeer-kaart .text-on-surface{color:#fdf1e2}
+  #page-muziek .sfeer-kaart .text-on-surface-variant{color:#b9aecb}
+  #page-muziek .sfeer-kaart a{background:rgba(255,255,255,.07);border-color:rgba(243,188,120,.45);color:#fdf1e2}
+  #page-muziek .sfeer-kaart a:hover{background:var(--goud);color:#1a1008;border-color:var(--goud)}
+
+  /* gallery: warme tafel waarop de polaroids liggen */
+  #page-gallery .polaroid-stage{background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(255,214,160,.55),rgba(255,214,160,0) 75%),linear-gradient(145deg,#efe3cf 0%,#e1d0b3 100%);box-shadow:inset 0 2px 8px rgba(0,0,0,.18),inset 0 -2px 8px rgba(0,0,0,.12),0 30px 70px rgba(60,30,0,.2)}
+
+  /* bio: serif in plaats van handschrift, gloed rond de foto */
+  #page-bio .bio-foto{box-shadow:0 0 90px rgba(243,188,120,.4),0 30px 60px rgba(60,30,0,.35)}
+  #page-bio .bio-tekst{font-family:'Cormorant Garamond','Noto Serif',serif;font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.7;color:#4d3d2b}
+  #page-bio .bio-tekst p+p{margin-top:1.1rem}
+  #page-bio .bio-tekst p:first-child{font-size:1.2em;font-style:italic;color:#3a2b1c}
+  #page-bio .bio-naam{font-family:'Cormorant Garamond','Noto Serif',serif;font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.32em;color:#b8860b;line-height:1;margin-bottom:1.6rem}
+  #page-bio .bio-slot{font-family:'Cormorant Garamond','Noto Serif',serif;font-style:italic;font-size:1.15rem;color:#b8860b;margin-top:2.2rem;letter-spacing:.04em}
+  #page-bio .wereld{box-shadow:0 0 110px rgba(243,188,120,.22),0 30px 70px rgba(26,16,8,.45)}
+
+  /* contact: zachte gloed rond het formulier */
+  #page-contact .kop{min-height:0}
+  #page-contact.sfeer-pagina{background-image:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(255,170,90,.55),rgba(255,170,90,0) 72%),radial-gradient(ellipse 45% 50% at 90% 28%,rgba(243,188,120,.3),rgba(243,188,120,0) 70%) !important;background-size:100% 560px,100% 560px !important}
+  #page-contact .formulier-kaart{box-shadow:0 0 100px rgba(243,188,120,.32),0 30px 60px rgba(60,30,0,.18)}
 </style>
 </head>
 <body class="pb-28">
@@ -941,10 +992,10 @@
 </div>
 
 <!-- MUZIEK -->
-<div class="page" id="page-muziek">
+<div class="page sfeer-pagina" id="page-muziek">
   <section class="pt-32 pb-24 px-6 lg:px-16 max-w-5xl mx-auto min-h-screen">
     <!-- Header -->
-    <div class="mb-16 text-center">
+    <div class="kop mb-16 text-center">
       <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-3 block">Discografie</span>
       <h2 class="font-serif text-5xl lg:text-6xl text-on-surface mb-4">Alle Composities</h2>
       <p class="text-on-surface-variant text-lg max-w-xl mx-auto">Klik op een nummer om te luisteren. Bij elk nummer vind je ook de songtekst.</p>
@@ -960,7 +1011,7 @@
     </div>
 
     <!-- Over de muziek -->
-    <div class="mt-20 mb-16 max-w-3xl">
+    <div class="mt-20 mb-16 max-w-3xl tekst-lijn">
       <h3 class="font-serif text-3xl text-on-surface mb-6">Muziek over liefde en leven</h3>
       <div class="space-y-4 text-on-surface-variant text-lg leading-relaxed">
         <p>IRIS maakt warme, emotionele muziek die recht uit het hart komt, meestal in het Nederlands en soms in het Engels. Elk nummer is een verhaal over liefde die blijft, over jezelf durven zijn, over thuiskomen na een lange reis.</p>
@@ -971,7 +1022,7 @@
     </div>
 
     <!-- Streaming banner -->
-    <div class="mt-16 p-8 lg:p-12 bg-surface-container rounded-2xl border border-outline-variant/20 text-center">
+    <div class="mt-16 p-8 lg:p-12 rounded-2xl text-center sfeer-kaart">
       <p class="text-on-surface-variant text-sm uppercase tracking-widest mb-3">Volg mij op YouTube</p>
       <h3 class="font-serif text-3xl text-on-surface mb-8">IRIS · Verhalen in Muziek</h3>
       <div class="flex flex-wrap justify-center gap-4">
@@ -985,9 +1036,9 @@
 </div>
 
 <!-- GALLERY -->
-<div class="page" id="page-gallery">
+<div class="page sfeer-pagina" id="page-gallery">
   <section class="pt-32 pb-24 px-6 lg:px-16 max-w-7xl mx-auto min-h-screen">
-    <div class="mb-14 text-center">
+    <div class="kop mb-14 text-center">
       <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-3 block">Beelden &amp; Herinneringen</span>
       <h2 class="font-serif text-5xl lg:text-6xl text-on-surface">Gallery</h2>
     </div>
@@ -1084,26 +1135,29 @@
 </div>
 
 <!-- BIO -->
-<div class="page" id="page-bio">
+<div class="page sfeer-pagina" id="page-bio">
   <section class="pt-32 pb-24 px-6 lg:px-16 max-w-7xl mx-auto">
+    <div class="kop text-center">
+      <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-3 block">Over IRIS</span>
+      <h2 class="font-serif text-5xl lg:text-6xl text-on-surface">Het verhaal</h2>
+    </div>
     <!-- Bio: foto + tekst -->
     <div class="grid lg:grid-cols-2 gap-16 items-start mb-24">
       <div class="relative">
-        <img src="assets/iris-verhaal-cafe.webp" alt="Iris Duym lachend op een terras, met witte pet en rode oorbellen" class="w-full rounded-2xl shadow-2xl object-cover" loading="lazy" width="900" height="1125"/>
+        <img src="assets/iris-verhaal-cafe.webp" alt="Iris Duym lachend op een terras, met witte pet en rode oorbellen" class="bio-foto w-full rounded-2xl object-cover" loading="lazy" width="900" height="1125"/>
         <div class="absolute -bottom-5 -right-5 w-28 h-28 border-b-2 border-r-2 border-primary hidden lg:block rounded-br-2xl"></div>
       </div>
       <div>
-        <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-8 block">Het Verhaal</span>
-        <p style="font-family: 'Dancing Script', cursive; font-size: 2.8rem; font-weight: 600; color: #c9a84c; line-height: 1.2; margin-bottom: 2rem;">IRIS</p>
-        <div style="font-family: 'Dancing Script', cursive; font-size: 1.6rem; line-height: 2; color: #5a4a38;" class="space-y-2">
+        <p class="bio-naam">IRIS</p>
+        <div class="bio-tekst">
           <p>Muziek vond mij op het moment dat ik mezelf begon te vinden.</p>
           <p>Niet als carrière. Als roeping.</p>
-          <p style="margin-top: 1.5rem;">Mijn liedjes gaan over liefde die blijft, over thuiskomen bij jezelf, en over gevoelens waarvoor woorden soms tekortschieten.</p>
-          <p style="margin-top: 1.5rem;">Ze vertellen niet alleen mijn verhaal. Misschien vertellen ze ook een stukje van het jouwe.</p>
-          <p style="margin-top: 1.5rem;">Ik schrijf de woorden. AI geeft ze een stem en een melodie. Samen maken we IRIS.</p>
-          <p style="margin-top: 1.5rem;">Ik leef, ik droom, ik creëer. Dankjewel dat je hier bent.</p>
+          <p>Mijn liedjes gaan over liefde die blijft, over thuiskomen bij jezelf, en over gevoelens waarvoor woorden soms tekortschieten.</p>
+          <p>Ze vertellen niet alleen mijn verhaal. Misschien vertellen ze ook een stukje van het jouwe.</p>
+          <p>Ik schrijf de woorden. AI geeft ze een stem en een melodie. Samen maken we IRIS.</p>
+          <p>Ik leef, ik droom, ik creëer. Dankjewel dat je hier bent.</p>
         </div>
-        <p style="font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: #c9a84c; margin-top: 2.5rem; letter-spacing: 0.05em;">IRIS · Verhalen in Muziek. Voor Jou.</p>
+        <p class="bio-slot">IRIS · Verhalen in Muziek. Voor Jou.</p>
       </div>
     </div>
 
@@ -1118,7 +1172,7 @@
     </div>
 
     <!-- The World of IRIS -->
-    <div class="mt-24 rounded-3xl overflow-hidden" style="background: linear-gradient(135deg, #1c1208 0%, #2d1f0e 100%);">
+    <div class="mt-24 rounded-3xl overflow-hidden wereld" style="background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(243,188,120,.16), rgba(243,188,120,0) 70%), linear-gradient(135deg, #1c1208 0%, #2d1f0e 100%);">
       <div class="max-w-3xl mx-auto text-center px-8 lg:px-16 py-20">
         <span class="text-xs font-bold uppercase tracking-[0.3em] mb-6 block" style="color: #b8860b;">De wereld van IRIS</span>
         <p class="font-serif text-4xl lg:text-5xl italic mb-12 leading-snug" style="color: #f5ead8;">"Sommige verhalen worden niet geschreven.<br>Ze worden gezongen."</p>
@@ -1137,16 +1191,16 @@
 </div>
 
 <!-- CONTACT -->
-<div class="page" id="page-contact">
+<div class="page sfeer-pagina" id="page-contact">
   <section class="pt-32 pb-24 px-6 lg:px-16 max-w-5xl mx-auto min-h-screen">
-    <div class="text-center mb-14">
+    <div class="kop text-center mb-14">
       <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Iris – Music creator</span>
       <h2 class="font-serif text-5xl lg:text-6xl text-on-surface mb-4">Blijf dichtbij</h2>
       <p class="text-on-surface-variant text-lg">Voor een persoonlijk lied, samenwerking of gewoon hallo.</p>
     </div>
     <div class="flex flex-col lg:flex-row items-end gap-8">
       <img src="assets/iris-mascotte-hello.webp" alt="IRIS mascotte zwaait hallo" style="height:320px; width:auto;" class="object-contain drop-shadow-lg shrink-0"/>
-      <div class="flex-1 bg-surface-container border border-outline-variant/20 rounded-2xl p-8 lg:p-14 shadow-2xl w-full">
+      <div class="flex-1 bg-surface-container border border-outline-variant/20 rounded-2xl p-8 lg:p-14 w-full formulier-kaart">
       <form class="space-y-6" id="contact-form" onsubmit="handleContact(event)">
         <div class="grid md:grid-cols-2 gap-6">
           <div>
