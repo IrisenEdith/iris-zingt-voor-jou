@@ -249,6 +249,73 @@
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   }
 </style>
+
+<style id="sfeer-upgrade">
+  /* ===== Eén sfeer voor de hele homepage =====
+     Ritme: licht (crème) en donker (nacht/zonsondergang) wisselen af, met zachte overgangen. */
+  :root{--creme:#faf6ef;--nacht:#0b0f24;--goud:#f3bc78;--sterren:
+    radial-gradient(1.6px 1.6px at 7% 11%,#fff 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 17% 27%,#fff 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 29% 8%,#ffe9c9 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 41% 21%,#fff 50%,transparent 52%),
+    radial-gradient(1.6px 1.6px at 53% 6%,#fff 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 64% 30%,#ffe9c9 50%,transparent 52%),
+    radial-gradient(1.8px 1.8px at 76% 12%,#fff 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 88% 24%,#fff 50%,transparent 52%),
+    radial-gradient(1.6px 1.6px at 94% 9%,#ffe9c9 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 12% 62%,#fff 50%,transparent 52%),
+    radial-gradient(1.4px 1.4px at 36% 78%,#ffe9c9 50%,transparent 52%),
+    radial-gradient(1.2px 1.2px at 71% 70%,#fff 50%,transparent 52%),
+    radial-gradient(1.6px 1.6px at 92% 86%,#fff 50%,transparent 52%)}
+  :root{--fh:clamp(120px,19vh,210px);
+    --ft:linear-gradient(to bottom,#faf6ef 0%,rgba(250,246,239,.97) 12%,rgba(250,246,239,.9) 25%,rgba(250,246,239,.76) 40%,rgba(250,246,239,.57) 55%,rgba(250,246,239,.37) 70%,rgba(250,246,239,.18) 85%,rgba(250,246,239,0) 100%);
+    --fb:linear-gradient(to top,#faf6ef 0%,rgba(250,246,239,.97) 12%,rgba(250,246,239,.9) 25%,rgba(250,246,239,.76) 40%,rgba(250,246,239,.57) 55%,rgba(250,246,239,.37) 70%,rgba(250,246,239,.18) 85%,rgba(250,246,239,0) 100%)}
+  .sfeer-donker{position:relative;isolation:isolate}
+  /* Zachte overgang: crème glijdt naar donker (boven) en weer terug (onder), als achtergrondlaag zodat er geen naad ontstaat */
+  #jij-bent-vrij-section>div.absolute:first-child{background:var(--ft),var(--fb),linear-gradient(135deg,#1a1008 0%,#2d1f0e 40%,#3d2a18 60%,#1a1008 100%) !important;background-size:100% var(--fh),100% var(--fh),100% calc(100% - 8px) !important;background-position:top,bottom,0 4px !important;background-repeat:no-repeat !important}
+  #icya::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(90px,14vh,150px);z-index:-1;pointer-events:none;background:linear-gradient(to top,var(--creme) 0%,rgba(250,246,239,.7) 30%,rgba(250,246,239,.25) 65%,rgba(250,246,239,0) 100%)}
+
+  /* Lichte secties: eigen zachte gloed, altijd beginnend en eindigend op crème */
+  section.sfeer-zon{background:
+      radial-gradient(ellipse 55% 60% at 22% 52%,rgba(255,176,96,.30),rgba(255,176,96,0) 70%),
+      radial-gradient(ellipse 40% 50% at 85% 20%,rgba(243,188,120,.16),rgba(243,188,120,0) 70%),
+      linear-gradient(180deg,var(--creme) 0%,#f8ecd8 50%,var(--creme) 100%)}
+  section.sfeer-zon h2{font-size:clamp(3rem,6.6vw,5.4rem);line-height:1}
+  section.sfeer-zon img{box-shadow:0 0 90px rgba(255,170,96,.35),0 30px 60px rgba(60,30,0,.35)}
+  section.sfeer-licht{background:linear-gradient(180deg,var(--creme) 0%,#f6ecdc 55%,var(--creme) 100%)}
+  section.sfeer-bio{background:
+      radial-gradient(ellipse 45% 60% at 25% 55%,rgba(243,188,120,.28),rgba(243,188,120,0) 70%),
+      linear-gradient(180deg,var(--creme) 0%,#f7ecda 50%,var(--creme) 100%)}
+  section.sfeer-bio img{box-shadow:0 0 80px rgba(243,188,120,.35),0 28px 56px rgba(60,30,0,.3)}
+  section.sfeer-bio h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+  section.sfeer-nieuwsbrief{background:
+      radial-gradient(ellipse 60% 80% at 50% 120%,rgba(243,188,120,.45),rgba(243,188,120,0) 70%),
+      linear-gradient(180deg,var(--creme),#f8ead2 60%,var(--creme))}
+
+  /* Donkere secties */
+  section.sfeer-nacht{color:#d9cfe6;background-image:var(--ft),var(--fb),var(--sterren),radial-gradient(ellipse 60% 50% at 50% 0%,rgba(120,90,200,.18),rgba(120,90,200,0) 70%),linear-gradient(180deg,#0b0f24 0%,#171434 55%,#0b0f24 100%);background-size:100% var(--fh),100% var(--fh),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px),100% calc(100% - 8px);background-position:top,bottom,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px,0 4px;background-repeat:no-repeat}
+  section.sfeer-nacht .text-on-surface{color:#fdf1e2}
+  section.sfeer-nacht .text-on-surface-variant{color:#b9aecb}
+  section.sfeer-nacht .music-card .rounded-xl{box-shadow:0 18px 40px rgba(0,0,0,.55);transition:box-shadow .5s ease}
+  section.sfeer-nacht .music-card:hover .rounded-xl{box-shadow:0 0 50px rgba(243,188,120,.35),0 18px 40px rgba(0,0,0,.55)}
+  section.sfeer-nacht button.border-primary\/40{border-color:rgba(243,188,120,.5);color:var(--goud)}
+  section.sfeer-nacht h2{font-size:clamp(2.6rem,5vw,4.2rem)}
+  section.sfeer-video{color:#d9cfe6;background-image:var(--ft),var(--fb),radial-gradient(ellipse 70% 60% at 50% 50%,rgba(243,188,120,.14),rgba(243,188,120,0) 70%),linear-gradient(180deg,#120d09 0%,#25170e 50%,#120d09 100%);background-size:100% var(--fh),100% var(--fh),100% calc(100% - 8px),100% calc(100% - 8px);background-position:top,bottom,0 4px,0 4px;background-repeat:no-repeat}
+  section.sfeer-video .text-on-surface{color:#fdf1e2}
+  section.sfeer-video #hero-video,section.sfeer-video .aspect-video{box-shadow:0 0 120px rgba(243,188,120,.22),0 30px 70px rgba(0,0,0,.6)}
+
+  /* Inhoud begint pas onder de overgang, zodat geen tekst in de nevel verdwijnt */
+  section.sfeer-nacht,section.sfeer-video{padding-top:calc(var(--fh) - 10px) !important;padding-bottom:calc(var(--fh) - 10px) !important}
+  #jij-bent-vrij-section>div.relative{padding-top:calc(var(--fh) + 10px) !important;padding-bottom:calc(var(--fh) + 10px) !important}
+  footer.sfeer-voet{padding-top:clamp(140px,19vh,200px) !important}
+
+  /* Voettekst: donker, als slot van de pagina */
+  footer.sfeer-voet{position:relative;background:var(--ft),linear-gradient(#120d09,#120d09) !important;background-size:100% clamp(110px,16vh,170px),100% calc(100% - 4px) !important;background-position:top,0 4px !important;background-repeat:no-repeat !important;border-top:0 !important}
+  footer.sfeer-voet .text-on-surface{color:#f3e8d0}
+  footer.sfeer-voet .text-on-surface-variant{color:#b9a98f}
+  footer.sfeer-voet [class*="text-on-surface-variant/"]{color:rgba(185,169,143,.7)}
+  footer.sfeer-voet [class*="border-outline-variant"]{border-color:rgba(243,188,120,.14)}
+</style>
 </head>
 <body class="pb-28">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="iris-ig-verloop" cx="0.3" cy="1.07" r="1.5"><stop offset="0" stop-color="#FDF497"/><stop offset="0.05" stop-color="#FDF497"/><stop offset="0.45" stop-color="#FD5949"/><stop offset="0.6" stop-color="#D6249F"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs></svg>
@@ -471,7 +538,7 @@
 
 
   <!-- Uitgelicht: Dit ben ik -->
-  <section class="pt-32 pb-24 bg-surface-container-lowest reveal">
+  <section class="pt-32 pb-24 bg-surface-container-lowest reveal sfeer-zon">
     <div class="max-w-7xl mx-auto px-6 lg:px-16">
       <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <!-- Cover + play -->
@@ -511,7 +578,7 @@
   </section>
 
   <!-- Uitgelicht: Jij bent vrij -->
-  <section class="relative py-0 overflow-hidden reveal" id="jij-bent-vrij-section">
+  <section class="relative py-0 overflow-hidden reveal sfeer-donker" id="jij-bent-vrij-section">
     <!-- Achtergrond met regenboog sfeer -->
     <div class="absolute inset-0 z-0" style="background: linear-gradient(135deg, #1a1008 0%, #2d1f0e 40%, #3d2a18 60%, #1a1008 100%);"></div>
     <div class="absolute inset-0 z-0 opacity-20" style="background: radial-gradient(ellipse at 80% 50%, #e8b86d44 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, #c0392b22 0%, transparent 50%);"></div>
@@ -584,7 +651,7 @@
   </section>
 
   <!-- Nieuws -->
-  <section class="py-24 bg-surface-container-lowest reveal" id="nieuws">
+  <section class="py-24 bg-surface-container-lowest reveal sfeer-licht" id="nieuws">
     <div class="max-w-7xl mx-auto px-6 lg:px-16">
       <div class="flex items-center gap-4 mb-4">
         <span class="text-primary text-xs font-bold uppercase tracking-[0.25em]">Nieuws</span>
@@ -745,7 +812,7 @@
   </script>
 
   <!-- Nieuwste Muziek -->
-  <section class="py-24 bg-background reveal">
+  <section class="py-24 bg-background reveal sfeer-nacht sfeer-donker">
     <div class="max-w-7xl mx-auto px-6 lg:px-16">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
         <div>
@@ -765,11 +832,11 @@
   </section>
 
   <!-- Bio teaser -->
-  <section class="py-24 bg-surface-container-lowest reveal">
+  <section class="py-24 bg-surface-container-lowest reveal sfeer-bio">
     <div class="max-w-7xl mx-auto px-6 lg:px-16">
       <div class="grid lg:grid-cols-2 gap-14 items-center">
         <div class="relative">
-          <img src="assets/iris-over-mij.webp" alt="Portret van Iris Duym met een zilveren ketting, in zacht licht bij een raam" class="w-full aspect-[4/5] object-cover rounded-2xl shadow-2xl" loading="lazy" width="900" height="1125"/>
+          <img src="assets/iris-over-mij-fauteuil.webp" alt="Iris Duym lachend in een fauteuil, met witte pet en zilveren ketting" class="w-full aspect-[4/5] object-cover rounded-2xl shadow-2xl" loading="lazy" width="900" height="1125"/>
           <div class="absolute -bottom-5 -right-5 w-28 h-28 border-b-2 border-r-2 border-primary hidden lg:block rounded-br-2xl"></div>
         </div>
         <div>
@@ -785,7 +852,7 @@
   </section>
 
   <!-- Video -->
-  <section class="py-24 reveal">
+  <section class="py-24 reveal sfeer-video sfeer-donker">
     <div class="max-w-7xl mx-auto px-6 lg:px-16">
       <div class="mb-10">
         <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-4 block">De sfeer van IRIS</span>
@@ -814,7 +881,7 @@
   </section>
 
   <!-- Newsletter -->
-  <section class="py-28 px-6 lg:px-16 bg-primary/5 reveal">
+  <section class="py-28 px-6 lg:px-16 bg-primary/5 reveal sfeer-nieuwsbrief">
     <div class="max-w-4xl mx-auto flex flex-col lg:flex-row items-center gap-10">
       <button type="button" onclick="document.getElementById('sunny-audio').play()" class="shrink-0 flex flex-col items-center gap-3 group" aria-label="Klik om Sunny te horen">
         <img src="assets/iris-mascotte-roept.webp" alt="Sunny met megafoon" style="height:240px; width:auto;" class="object-contain drop-shadow-lg group-hover:scale-105 transition-transform duration-500"/>
@@ -833,7 +900,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="pt-20 pb-10 border-t border-outline-variant/20" style="background:#d4c9b6;">
+  <footer class="pt-20 pb-10 border-t border-outline-variant/20 sfeer-voet" style="background:#d4c9b6;">
     <div class="max-w-7xl mx-auto px-6 lg:px-16">
       <div class="flex flex-col lg:flex-row justify-between items-center lg:items-start gap-12 mb-16">
         <div class="text-center lg:text-left">
@@ -1022,7 +1089,7 @@
     <!-- Bio: foto + tekst -->
     <div class="grid lg:grid-cols-2 gap-16 items-start mb-24">
       <div class="relative">
-        <img src="assets/iris-verhaal.webp" alt="Portret van Iris Duym voor een gouden muur" class="w-full rounded-2xl shadow-2xl object-cover" loading="lazy" width="900" height="1125"/>
+        <img src="assets/iris-verhaal-cafe.webp" alt="Iris Duym lachend op een terras, met witte pet en rode oorbellen" class="w-full rounded-2xl shadow-2xl object-cover" loading="lazy" width="900" height="1125"/>
         <div class="absolute -bottom-5 -right-5 w-28 h-28 border-b-2 border-r-2 border-primary hidden lg:block rounded-br-2xl"></div>
       </div>
       <div>
@@ -1910,7 +1977,7 @@ async function handleContact(e) {
 
 // Init
 const footerHTML = `
-<footer class="pt-16 pb-10 border-t border-outline-variant/20" style="background:#d4c9b6;">
+<footer class="pt-16 pb-10 border-t border-outline-variant/20 sfeer-voet" style="background:#d4c9b6;">
   <div class="max-w-7xl mx-auto px-6 lg:px-16">
     <div class="flex flex-col lg:flex-row justify-between items-center lg:items-start gap-12 mb-16">
       <div class="text-center lg:text-left flex flex-col lg:flex-row lg:items-end gap-6">
