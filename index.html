@@ -315,6 +315,16 @@
   footer.sfeer-voet .text-on-surface-variant{color:#b9a98f}
   footer.sfeer-voet [class*="text-on-surface-variant/"]{color:rgba(185,169,143,.7)}
   footer.sfeer-voet [class*="border-outline-variant"]{border-color:rgba(243,188,120,.14)}
+
+  /* Knop "naar boven" */
+  #naar-boven{position:fixed;right:1.25rem;bottom:1.25rem;z-index:45;width:3rem;height:3rem;border-radius:9999px;border:1px solid rgba(243,188,120,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#f3bc78;
+    background:radial-gradient(circle at 50% 0%,rgba(120,90,200,.35),rgba(120,90,200,0) 70%),#14122e;box-shadow:0 0 28px rgba(243,188,120,.28),0 10px 24px rgba(11,15,36,.45);
+    opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease,visibility .3s,bottom .4s ease,background-color .2s,color .2s}
+  #naar-boven.zichtbaar{opacity:1;visibility:visible;transform:none}
+  #naar-boven:hover{background:#f3bc78;color:#1a1008}
+  #naar-boven:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  body:has(#audio-dock.visible) #naar-boven{bottom:7rem}
+  @media (max-width:640px){#naar-boven{right:.9rem;bottom:.9rem;width:2.75rem;height:2.75rem}body:has(#audio-dock.visible) #naar-boven{bottom:6.4rem}}
   /* ===== Sfeer voor de andere pagina's: een gekleurde kop die zacht in crème overgaat ===== */
   :root{--kh:clamp(420px,56vh,500px);--kf:clamp(130px,19vh,170px);
     --kb:linear-gradient(to top,#faf6ef 0%,rgba(250,246,239,.97) 12%,rgba(250,246,239,.9) 25%,rgba(250,246,239,.76) 40%,rgba(250,246,239,.57) 55%,rgba(250,246,239,.37) 70%,rgba(250,246,239,.18) 85%,rgba(250,246,239,0) 100%)}
@@ -2133,6 +2143,19 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   open();
   setInterval(open, 60000);
+})();
+</script>
+<button type="button" id="naar-boven" aria-label="Naar boven" title="Naar boven"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById('naar-boven');if(!b)return;
+  function check(){b.classList.toggle('zichtbaar',(window.pageYOffset||document.documentElement.scrollTop)>500)}
+  window.addEventListener('scroll',check,{passive:true});window.addEventListener('resize',check);
+  b.addEventListener('click',function(){
+    var rustig=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:rustig?'auto':'smooth'});
+  });
+  check();
 })();
 </script>
 </body>
