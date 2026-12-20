@@ -1014,10 +1014,10 @@
         <h2 class="font-serif text-4xl lg:text-5xl text-on-surface">Waar verhalen beginnen</h2>
       </div>
       <div class="relative aspect-video rounded-2xl overflow-hidden group cursor-pointer shadow-2xl" onclick="toggleVideo()">
-        <video class="w-full h-full object-cover" id="hero-video" poster="assets/hero-malta-sunset.webp" playsinline preload="none">
-          <source data-src="assets/iris-promoclip.mp4" type="video/mp4"/>
+        <video class="w-full h-full object-cover" id="hero-video" poster="assets/ik-ben-iris-poster.webp" playsinline preload="none" aria-label="Animatiefilmpje waarin IRIS zich voorstelt">
+          <source data-src="assets/ik-ben-iris.mp4" type="video/mp4"/>
         </video>
-        <div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
+        <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top,rgba(0,0,0,.4),rgba(0,0,0,0) 45%)"></div>
         <div class="absolute inset-0 flex items-center justify-center" id="video-play-overlay">
           <div class="w-14 h-14 sm:w-24 sm:h-24 bg-primary/90 text-on-primary rounded-full flex items-center justify-center gold-glow group-hover:scale-110 transition-transform">
             <span class="material-symbols-outlined text-3xl sm:text-5xl" style="font-variation-settings:'FILL' 1;">play_arrow</span>
@@ -1032,6 +1032,7 @@
           </button>
         </div>
       </div>
+      <p class="mt-4 text-sm" style="color:#b9aecb">Animatiefilmpje, gemaakt met AI.</p>
     </div>
   </section>
 
