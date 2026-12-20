@@ -316,6 +316,13 @@
   footer.sfeer-voet [class*="text-on-surface-variant/"]{color:rgba(185,169,143,.7)}
   footer.sfeer-voet [class*="border-outline-variant"]{border-color:rgba(243,188,120,.14)}
 
+  /* Kop: merknaam en menu groter en duidelijker */
+  header .merk-iris{font-size:clamp(1.9rem,2.6vw,2.4rem);line-height:1}
+  header .merk-naam{font-size:clamp(1rem,1.5vw,1.25rem);color:#5a4326;opacity:1;font-style:italic;letter-spacing:.1em;font-weight:500}
+  header .nav-link{font-size:.9rem;letter-spacing:.16em;font-weight:500;color:#4d3d2b}
+  header .nav-link:hover,header .nav-link.active-nav{color:#b8860b}
+  header .nav-link.active-nav{color:#c98a1a}
+  @media (max-width:640px){header .merk-iris{font-size:1.7rem}header .merk-naam{font-size:.85rem;letter-spacing:.06em}}
   /* Knop "naar boven" */
   #naar-boven{position:fixed;right:1.25rem;bottom:1.25rem;z-index:45;width:3rem;height:3rem;border-radius:9999px;border:1px solid rgba(243,188,120,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#f3bc78;
     background:radial-gradient(circle at 50% 0%,rgba(120,90,200,.35),rgba(120,90,200,0) 70%),#14122e;box-shadow:0 0 28px rgba(243,188,120,.28),0 10px 24px rgba(11,15,36,.45);
@@ -406,7 +413,7 @@
       <!-- Right inner petal -->
       <path d="M18 20 C21 15 23 10 21 6 C19 9 18 14 18 20Z" fill="#f3bc78" opacity="0.6"/>
     </svg>
-    <span class="font-serif text-2xl text-primary tracking-widest font-semibold text-glow">IRIS</span><span class="font-serif text-sm text-on-surface-variant/60 tracking-widest ml-2 self-center">by Iris Duym</span>
+    <span class="merk-iris font-serif text-2xl text-primary tracking-widest font-semibold text-glow">IRIS</span><span class="merk-naam font-serif text-sm text-on-surface-variant/60 tracking-widest ml-2 self-center">by Iris Duym</span>
   </a>
 
   <!-- Desktop Nav -->
