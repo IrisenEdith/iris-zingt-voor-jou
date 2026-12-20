@@ -338,7 +338,7 @@
 <!-- HOME -->
 <div class="page active" id="page-home">
   <!-- Hero -->
-  <section class="hero-bg relative w-full min-h-screen flex items-start lg:items-center overflow-hidden">
+  <section class="hero-bg hero-naar-icya relative w-full min-h-screen flex items-start lg:items-center overflow-hidden">
     <picture>
       <source media="(max-width: 1023px)" srcset="assets/iris-hero-zee-mobile.webp"/>
       <img src="assets/iris-hero-zee.webp" alt="Iris in een rieten stoel op een klif aan zee bij zonsondergang" class="hero-photo" width="1600" height="1196" fetchpriority="high" loading="eager"/>
@@ -368,6 +368,9 @@
   <section class="icya reveal" id="icya" aria-labelledby="icya-titel">
     <style>
       .icya{position:relative;overflow:hidden;isolation:isolate;color:#d9cfe6;background:linear-gradient(180deg,#070b1c 0%,#121a3b 36%,#2a2148 64%,#5b3a52 84%,#b0694c 100%)}
+      .hero-naar-icya{padding-bottom:clamp(96px,15vh,160px)}
+      .hero-naar-icya::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(110px,18vh,190px);z-index:5;pointer-events:none;background:linear-gradient(to bottom,rgba(7,11,28,0) 0%,rgba(7,11,28,.06) 18%,rgba(7,11,28,.22) 40%,rgba(7,11,28,.55) 66%,rgba(7,11,28,.86) 86%,#070b1c 100%)}
+      .icya::before{content:"";position:absolute;left:0;right:0;top:0;height:160px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,#070b1c,rgba(7,11,28,0))}
       .icya-bg{position:absolute;inset:-12%;z-index:-3;background:url(assets/i-choose-you-again.webp) center/cover no-repeat;filter:blur(72px) saturate(1.35);opacity:.38}
       .icya-sterren{position:absolute;inset:0;z-index:-2;pointer-events:none;
         background-image:
