@@ -370,14 +370,57 @@
   /* gallery: warme tafel waarop de polaroids liggen */
   #page-gallery .polaroid-stage{background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(255,214,160,.55),rgba(255,214,160,0) 75%),linear-gradient(145deg,#efe3cf 0%,#e1d0b3 100%);box-shadow:inset 0 2px 8px rgba(0,0,0,.18),inset 0 -2px 8px rgba(0,0,0,.12),0 30px 70px rgba(60,30,0,.2)}
 
-  /* bio: serif in plaats van handschrift, gloed rond de foto */
-  #page-bio .bio-foto{box-shadow:0 0 90px rgba(243,188,120,.4),0 30px 60px rgba(60,30,0,.35)}
-  #page-bio .bio-tekst{font-family:'Cormorant Garamond','Noto Serif',serif;font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.7;color:#4d3d2b}
-  #page-bio .bio-tekst p+p{margin-top:1.1rem}
-  #page-bio .bio-tekst p:first-child{font-size:1.2em;font-style:italic;color:#3a2b1c}
-  #page-bio .bio-naam{font-family:'Cormorant Garamond','Noto Serif',serif;font-size:clamp(3rem,5vw,4.2rem);letter-spacing:.32em;color:#b8860b;line-height:1;margin-bottom:1.6rem}
-  #page-bio .bio-slot{font-family:'Cormorant Garamond','Noto Serif',serif;font-style:italic;font-size:1.15rem;color:#b8860b;margin-top:2.2rem;letter-spacing:.04em}
-  #page-bio .wereld{box-shadow:0 0 110px rgba(243,188,120,.22),0 30px 70px rgba(26,16,8,.45)}
+  /* ===== Bio-pagina: hero, kaarten en slot in één samenhangende stijl ===== */
+  #page-bio{overflow-x:clip}
+  #page-bio .bio-sectie{padding:0 0 6rem}
+  #page-bio .bio-wrap{max-width:80rem;margin:0 auto;padding:0 1.5rem}
+  @media(min-width:1024px){#page-bio .bio-wrap{padding:0 4rem}}
+  #page-bio .bio-hero{position:relative;color:#e9dfef;padding:9.5rem 0 calc(var(--kf) + 3.5rem);
+    background-image:var(--kb),radial-gradient(ellipse 42% 55% at 76% 42%,rgba(243,188,120,.3),rgba(243,188,120,0) 70%),radial-gradient(ellipse 55% 45% at 8% 0%,rgba(120,90,200,.22),rgba(120,90,200,0) 70%),var(--sterren),linear-gradient(180deg,#0f0b12 0%,#1b1226 50%,#25170e 100%);
+    background-size:100% var(--kf),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px);background-position:0 100%,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0;background-repeat:no-repeat}
+  #page-bio .bio-hero-grid{display:grid;gap:3.5rem;align-items:center;grid-template-columns:1fr}
+  @media(min-width:1024px){#page-bio .bio-hero-grid{grid-template-columns:1.2fr .8fr;gap:5rem}}
+  #page-bio .bio-eyebrow{display:block;font-family:Manrope,sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#f3bc78}
+  #page-bio .bio-naam{font-family:'Cormorant Garamond','Noto Serif',serif;font-weight:500;font-size:clamp(4.6rem,11.5vw,9.6rem);letter-spacing:.16em;line-height:.95;margin:1rem 0 1.6rem;background:linear-gradient(90deg,#c9960f 0%,#f5d98a 40%,#b8860b 62%,#f5d98a 82%,#c9960f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+  #page-bio .bio-lead{font-family:'Cormorant Garamond','Noto Serif',serif;font-style:italic;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.2;color:#fdf1e2;max-width:34rem}
+  #page-bio .bio-puls{margin:1.2rem 0 1.6rem;padding-left:1rem;border-left:2px solid #f3bc78;font-family:'Cormorant Garamond','Noto Serif',serif;font-size:clamp(1.4rem,2vw,1.8rem);color:#f3bc78}
+  #page-bio .bio-lichaam p{font-family:Manrope,sans-serif;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.85;color:#d6cbe0;max-width:36rem}
+  #page-bio .bio-lichaam p+p{margin-top:1rem}
+  #page-bio .bio-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+  #page-bio .bio-chip{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.07);border:1px solid rgba(243,188,120,.38);border-radius:9999px;padding:.55rem 1.05rem;font-family:Manrope,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f3e3c8;text-decoration:none;transition:background .25s,color .25s}
+  #page-bio .bio-chip-link:hover{background:#f3bc78;color:#1a1008;border-color:#f3bc78}
+  #page-bio .bio-slot{margin-top:2rem;font-family:'Cormorant Garamond','Noto Serif',serif;font-style:italic;font-size:1.2rem;color:#d9a441;letter-spacing:.04em}
+  #page-bio .bio-foto-wrap{position:relative;width:100%;max-width:28rem;margin:0 auto}
+  #page-bio .bio-foto-wrap::before{content:"";position:absolute;inset:1.1rem -1.1rem -1.1rem 1.1rem;border:1px solid rgba(243,188,120,.5);border-radius:1.9rem}
+  #page-bio .bio-foto{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1.9rem;box-shadow:0 0 110px rgba(243,188,120,.38),0 40px 80px rgba(0,0,0,.55);border:1px solid rgba(243,188,120,.3)}
+  #page-bio .bio-badge{position:absolute;z-index:2;left:-1.4rem;bottom:2.4rem;display:flex;flex-direction:column;gap:.15rem;padding:.8rem 1.2rem;border-radius:1rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(15,11,18,.55);border:1px solid rgba(243,188,120,.4);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  #page-bio .bio-badge strong{font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:.3em;color:#f3bc78;font-weight:600;line-height:1}
+  #page-bio .bio-badge span{font-family:Manrope,sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#d6cbe0}
+  @media(max-width:640px){#page-bio .bio-hero{padding-top:7.5rem}#page-bio .bio-badge{left:.6rem;bottom:1.4rem}#page-bio .bio-foto-wrap::before{inset:.8rem -.5rem -.8rem .5rem}}
+
+  #page-bio .bio-wie{padding-top:2rem;text-align:center}
+  #page-bio .bio-h2{font-family:'Cormorant Garamond','Noto Serif',serif;font-weight:500;font-size:clamp(2.6rem,5vw,4.2rem);color:#1c1208;line-height:1.05}
+  #page-bio .bio-intro{max-width:46rem;margin:1.4rem auto 3rem;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.8;color:#5a4a38}
+  #page-bio .bio-intro strong,#page-bio .bio-kaart strong{color:#1c1208}
+  #page-bio .bio-kaarten{display:grid;gap:1.4rem;grid-template-columns:1fr;text-align:left}
+  @media(min-width:768px){#page-bio .bio-kaarten{grid-template-columns:1fr 1fr}}
+  #page-bio .bio-kaart{position:relative;overflow:hidden;background:#fffdf8;border:1px solid #eadfca;border-radius:1.5rem;padding:2.2rem 2rem 2rem;box-shadow:0 18px 44px rgba(60,30,0,.07);transition:transform .35s ease,box-shadow .35s ease}
+  #page-bio .bio-kaart::after{content:"";position:absolute;right:-30%;top:-40%;width:75%;height:90%;background:radial-gradient(circle,rgba(243,188,120,.3),rgba(243,188,120,0) 70%);pointer-events:none}
+  #page-bio .bio-kaart:hover{transform:translateY(-4px);box-shadow:0 26px 56px rgba(60,30,0,.13)}
+  #page-bio .bio-nr{position:relative;display:block;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family:'Cormorant Garamond',serif;font-size:2.4rem;line-height:1;color:#c9960f;margin-bottom:.9rem}
+  #page-bio .bio-kaart p{position:relative;font-size:1.05rem;line-height:1.8;color:#5a4a38}
+
+  #page-bio .bio-wereld{margin-top:6rem;border-radius:2.2rem;overflow:hidden;position:relative;color:#d9cfe6;
+    background-image:radial-gradient(ellipse 55% 50% at 50% 0%,rgba(243,188,120,.2),rgba(243,188,120,0) 70%),var(--sterren),radial-gradient(ellipse 60% 50% at 50% 100%,rgba(120,90,200,.25),rgba(120,90,200,0) 70%),linear-gradient(180deg,#0b0f24 0%,#171434 60%,#1b1226 100%);
+    box-shadow:0 0 120px rgba(243,188,120,.22),0 40px 80px rgba(11,15,36,.5)}
+  #page-bio .bio-wereld-in{max-width:46rem;margin:0 auto;text-align:center;padding:5.5rem 1.8rem}
+  #page-bio .bio-citaat{margin-top:1.6rem;font-family:'Cormorant Garamond','Noto Serif',serif;font-style:italic;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.2;color:#fdf1e2}
+  #page-bio .bio-citaat-klein{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-top:2rem}
+  #page-bio .bio-streep{height:1px;max-width:14rem;margin:2.8rem auto;background:linear-gradient(90deg,transparent,#f3bc78,transparent);opacity:.7}
+  #page-bio .bio-wereld-tekst p{font-family:'Cormorant Garamond','Noto Serif',serif;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.6;color:#bfb2d0}
+  #page-bio .bio-wereld-tekst p+p{margin-top:1.6rem}
+  #page-bio .bio-wereld-tekst .bio-licht{color:#fdf1e2}
+  #page-bio .bio-welkom{margin-top:2rem;font-family:Manrope,sans-serif;font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:#f3bc78}
 
   /* contact: zachte gloed rond het formulier */
   #page-contact .kop{min-height:0}
@@ -1164,58 +1207,70 @@
 </div>
 
 <!-- BIO -->
-<div class="page sfeer-pagina" id="page-bio">
-  <section class="pt-32 pb-24 px-6 lg:px-16 max-w-7xl mx-auto">
-    <div class="kop text-center">
-      <span class="text-primary text-xs font-bold uppercase tracking-[0.25em] mb-3 block">Over IRIS</span>
-      <h2 class="font-serif text-5xl lg:text-6xl text-on-surface">Het verhaal</h2>
-    </div>
-    <!-- Bio: foto + tekst -->
-    <div class="grid lg:grid-cols-2 gap-16 items-start mb-24">
-      <div class="relative">
-        <img src="assets/iris-verhaal-cafe.webp" alt="Iris Duym lachend op een terras, met witte pet en rode oorbellen" class="bio-foto w-full rounded-2xl object-cover" loading="lazy" width="900" height="1125"/>
-        <div class="absolute -bottom-5 -right-5 w-28 h-28 border-b-2 border-r-2 border-primary hidden lg:block rounded-br-2xl"></div>
-      </div>
-      <div>
-        <p class="bio-naam">IRIS</p>
-        <div class="bio-tekst">
-          <p>Muziek vond mij op het moment dat ik mezelf begon te vinden.</p>
-          <p>Niet als carrière. Als roeping.</p>
-          <p>Mijn liedjes gaan over liefde die blijft, over thuiskomen bij jezelf, en over gevoelens waarvoor woorden soms tekortschieten.</p>
-          <p>Ze vertellen niet alleen mijn verhaal. Misschien vertellen ze ook een stukje van het jouwe.</p>
-          <p>Ik schrijf de woorden. AI geeft ze een stem en een melodie. Samen maken we IRIS.</p>
-          <p>Ik leef, ik droom, ik creëer. Dankjewel dat je hier bent.</p>
+<div class="page" id="page-bio">
+  <section class="bio-sectie">
+
+    <!-- Hero: donker, bioscoop -->
+    <div class="bio-hero">
+      <div class="bio-wrap">
+        <div class="bio-hero-grid">
+          <div class="bio-hero-tekst">
+            <span class="bio-eyebrow">Over IRIS · Het verhaal</span>
+            <h2 class="bio-naam">IRIS</h2>
+            <p class="bio-lead">Muziek vond mij op het moment dat ik mezelf begon te vinden.</p>
+            <p class="bio-puls">Niet als carrière. Als roeping.</p>
+            <div class="bio-lichaam">
+              <p>Mijn liedjes gaan over liefde die blijft, over thuiskomen bij jezelf, en over gevoelens waarvoor woorden soms tekortschieten.</p>
+              <p>Ze vertellen niet alleen mijn verhaal. Misschien vertellen ze ook een stukje van het jouwe.</p>
+              <p>Ik schrijf de woorden. AI geeft ze een stem en een melodie. Samen maken we IRIS.</p>
+              <p>Ik leef, ik droom, ik creëer. Dankjewel dat je hier bent.</p>
+            </div>
+            <div class="bio-chips">
+              <span class="bio-chip">Woorden · Iris Duym</span>
+              <span class="bio-chip">Muziek &amp; stem · AI</span>
+              <a class="bio-chip bio-chip-link" href="/transparantie/">Hoe ik werk →</a>
+            </div>
+            <p class="bio-slot">IRIS · Verhalen in Muziek. Voor Jou.</p>
+          </div>
+          <div class="bio-foto-wrap">
+            <img src="assets/iris-verhaal-cafe.webp" alt="Iris Duym lachend op een terras, met witte pet en rode oorbellen" class="bio-foto" loading="lazy" width="900" height="1125"/>
+            <div class="bio-badge"><strong>IRIS</strong><span>Verhalen in Muziek</span></div>
+          </div>
         </div>
-        <p class="bio-slot">IRIS · Verhalen in Muziek. Voor Jou.</p>
       </div>
     </div>
 
-    <!-- Extra bio tekst voor SEO -->
-    <div class="mt-16 mb-24 max-w-3xl mx-auto space-y-6 text-on-surface-variant text-lg leading-relaxed">
-      <h2 class="font-serif text-3xl text-on-surface mb-6">Wie is IRIS?</h2>
-      <p>IRIS is het muziekproject van <strong class="text-on-surface">Iris Duym</strong>, een Belgische tekstschrijver die emotionele muziek maakt, meestal in het Nederlands en soms in het Engels. Iris schrijft alle songteksten zelf; de muzikale uitvoering en zang zijn AI-gegenereerd. Haar nummers zijn geen gewone liedjes, het zijn hoofdstukken uit een persoonlijk dagboek, tot klinken gebracht met een open hart.</p>
-      <p>Muziek vond Iris op het moment dat ze zichzelf begon te vinden. Niet als carrière, maar als roeping. Een manier om te zeggen wat woorden alleen niet konden uitdrukken.</p>
-      <p>Haar stijl is warm, filmisch en emotioneel. Geïnspireerd door artiesten als <strong class="text-on-surface">André Hazes, Marco Borsato en Clouseau</strong>, muziek die mensen raakt, niet omdat ze ingewikkeld is, maar omdat ze eerlijk is.</p>
-      <p>De thema's in haar muziek zijn universeel: liefde, hoop, verlies, thuiskomen, en bovenal de moed om jezelf te zijn. Elk nummer nodigt de luisteraar uit om zijn of haar eigen verhaal erin te herkennen.</p>
-      <p>IRIS is gevestigd in België en maakt muziek voor iedereen die ooit een liedje hoorde en voelde: <em>"Dit gaat over mij."</em></p>
-    </div>
-
-    <!-- The World of IRIS -->
-    <div class="mt-24 rounded-3xl overflow-hidden wereld" style="background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(243,188,120,.16), rgba(243,188,120,0) 70%), linear-gradient(135deg, #1c1208 0%, #2d1f0e 100%);">
-      <div class="max-w-3xl mx-auto text-center px-8 lg:px-16 py-20">
-        <span class="text-xs font-bold uppercase tracking-[0.3em] mb-6 block" style="color: #b8860b;">De wereld van IRIS</span>
-        <p class="font-serif text-4xl lg:text-5xl italic mb-12 leading-snug" style="color: #f5ead8;">"Sommige verhalen worden niet geschreven.<br>Ze worden gezongen."</p>
-        <div class="h-px max-w-xs mx-auto mb-12" style="background: #b8860b; opacity: 0.4;"></div>
-        <div class="space-y-6 font-serif text-lg lg:text-xl leading-relaxed" style="color: #c4b09a;">
-          <p>IRIS is ontstaan vanuit het gevoel dat woorden soms tekortschieten.<br>Dat een melodie kan zeggen wat een zin niet kan.</p>
-          <p>Een plek waar verhalen, beelden en muziek samenkomen.<br>Waar liefde, hoop en verbondenheid belangrijker zijn dan perfectie.</p>
-          <p style="color: #f5ead8;">IRIS wil naast mensen staan.<br>Soms met een glimlach. Soms met een traan.<br>Maar altijd met een open hart.</p>
-        </div>
-        <div class="h-px max-w-xs mx-auto mt-12 mb-10" style="background: #b8860b; opacity: 0.4;"></div>
-        <p class="font-serif text-2xl lg:text-3xl italic" style="color: #f5ead8;">"Alsof het speciaal voor mij geschreven werd."</p>
-        <p class="mt-8 text-sm uppercase tracking-[0.3em]" style="color: #b8860b;">Welkom in de wereld van IRIS</p>
+    <!-- Wie is IRIS -->
+    <div class="bio-wrap bio-wie">
+      <h2 class="bio-h2">Wie is IRIS?</h2>
+      <p class="bio-intro">IRIS is het muziekproject van <strong class="text-on-surface">Iris Duym</strong>, een Belgische tekstschrijver die emotionele muziek maakt, meestal in het Nederlands en soms in het Engels. Iris schrijft alle songteksten zelf; de muzikale uitvoering en zang zijn AI-gegenereerd. Haar nummers zijn geen gewone liedjes, het zijn hoofdstukken uit een persoonlijk dagboek, tot klinken gebracht met een open hart.</p>
+      <div class="bio-kaarten">
+      <article class="bio-kaart"><span class="bio-nr" aria-hidden="true">01</span><p>Muziek vond Iris op het moment dat ze zichzelf begon te vinden. Niet als carrière, maar als roeping. Een manier om te zeggen wat woorden alleen niet konden uitdrukken.</p></article>
+      <article class="bio-kaart"><span class="bio-nr" aria-hidden="true">02</span><p>Haar stijl is warm, filmisch en emotioneel. Geïnspireerd door artiesten als <strong class="text-on-surface">André Hazes, Marco Borsato en Clouseau</strong>, muziek die mensen raakt, niet omdat ze ingewikkeld is, maar omdat ze eerlijk is.</p></article>
+      <article class="bio-kaart"><span class="bio-nr" aria-hidden="true">03</span><p>De thema's in haar muziek zijn universeel: liefde, hoop, verlies, thuiskomen, en bovenal de moed om jezelf te zijn. Elk nummer nodigt de luisteraar uit om zijn of haar eigen verhaal erin te herkennen.</p></article>
+      <article class="bio-kaart"><span class="bio-nr" aria-hidden="true">04</span><p>IRIS is gevestigd in België en maakt muziek voor iedereen die ooit een liedje hoorde en voelde: <em>"Dit gaat over mij."</em></p></article>
       </div>
     </div>
+
+    <!-- De wereld van IRIS -->
+    <div class="bio-wrap">
+      <div class="bio-wereld">
+        <div class="bio-wereld-in">
+          <span class="bio-eyebrow">De wereld van IRIS</span>
+          <p class="bio-citaat">"Sommige verhalen worden niet geschreven.<br>Ze worden gezongen."</p>
+          <div class="bio-streep"></div>
+          <div class="bio-wereld-tekst">
+            <p>IRIS is ontstaan vanuit het gevoel dat woorden soms tekortschieten.<br>Dat een melodie kan zeggen wat een zin niet kan.</p>
+            <p>Een plek waar verhalen, beelden en muziek samenkomen.<br>Waar liefde, hoop en verbondenheid belangrijker zijn dan perfectie.</p>
+            <p class="bio-licht">IRIS wil naast mensen staan.<br>Soms met een glimlach. Soms met een traan.<br>Maar altijd met een open hart.</p>
+          </div>
+          <div class="bio-streep"></div>
+          <p class="bio-citaat bio-citaat-klein">"Alsof het speciaal voor mij geschreven werd."</p>
+          <p class="bio-welkom">Welkom in de wereld van IRIS</p>
+        </div>
+      </div>
+    </div>
+
   </section>
 </div>
 
