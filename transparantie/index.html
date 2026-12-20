@@ -10,183 +10,57 @@
 <meta property="og:url" content="https://irisduym.be/transparantie/"/>
 <meta property="og:site_name" content="IRIS – Verhalen in Muziek"/>
 <meta property="og:locale" content="nl_BE"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root{--bg:#faf6ef;--surface:#f0e9df;--border:#e3d8c5;--text:#1c1208;--muted:#5f5242;--gold:#b8860b;--gold-light:#f3bc78;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.8;min-height:100vh;display:flex;flex-direction:column;}
 
-  :root {
-    --bg:        #faf6ef;
-    --surface:   #f0e9df;
-    --border:    #d4c9b6;
-    --text:      #1c1208;
-    --muted:     #6b5e4e;
-    --gold:      #b8860b;
-    --gold-light:#f3bc78;
-  }
+  /* Kop: nacht met sterren, zacht overlopend in crème */
+  .hero{position:relative;color:#d9cfe6;padding:0 2rem 9rem;
+    background-image:linear-gradient(to top,#faf6ef 0%,rgba(250,246,239,.97) 12%,rgba(250,246,239,.9) 25%,rgba(250,246,239,.76) 40%,rgba(250,246,239,.57) 55%,rgba(250,246,239,.37) 70%,rgba(250,246,239,.18) 85%,rgba(250,246,239,0) 100%),radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 27% 44%,#fff 50%,transparent 52%),radial-gradient(1.8px 1.8px at 46% 12%,#ffe9c9 50%,transparent 52%),radial-gradient(1.2px 1.2px at 63% 36%,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 79% 16%,#ffe9c9 50%,transparent 52%),radial-gradient(1.2px 1.2px at 90% 48%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 7% 62%,#ffe9c9 50%,transparent 52%),radial-gradient(1.2px 1.2px at 38% 70%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 72% 66%,#fff 50%,transparent 52%),radial-gradient(ellipse 60% 55% at 50% 0%,rgba(120,90,200,.25),rgba(120,90,200,0) 70%),linear-gradient(180deg,#0b0f24 0%,#171434 100%);
+    background-size:100% 170px,100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px),100% calc(100% - 4px);
+    background-position:0 100%,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0;background-repeat:no-repeat;}
+  header{max-width:1100px;margin:0 auto;padding:1.4rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+  .brand{font-family:var(--serif);font-size:1.7rem;letter-spacing:.3em;color:var(--gold-light);text-decoration:none;font-weight:600;}
+  .back-link{font-family:Arial,sans-serif;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#cdbfd9;text-decoration:none;display:flex;align-items:center;gap:.4rem;transition:color .2s;}
+  .back-link:hover{color:var(--gold-light);}
+  .back-link svg{flex-shrink:0;}
+  .hero-inner{max-width:760px;margin:0 auto;padding-top:3.2rem;}
+  .page-label{font-family:Arial,sans-serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);font-weight:700;margin-bottom:.9rem;}
+  h1{font-family:var(--serif);font-size:clamp(2.6rem,6.5vw,4.4rem);font-weight:500;line-height:1.08;margin-bottom:1.2rem;color:#fdf1e2;}
+  .intro{color:#cdbfd9;font-size:1.15rem;font-style:italic;max-width:640px;}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Georgia, 'Times New Roman', serif;
-    line-height: 1.8;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+  main{flex:1;max-width:760px;margin:-3.5rem auto 0;padding:0 2rem 5rem;width:100%;position:relative;}
+  section{margin-bottom:2.2rem;background:#fffdf8;border:1px solid var(--border);border-radius:1.1rem;padding:1.6rem 1.8rem 1.7rem;box-shadow:0 18px 40px rgba(60,30,0,.08);}
+  h2{font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--gold);letter-spacing:.02em;margin-bottom:.8rem;line-height:1.2;}
+  p{color:var(--muted);margin-bottom:.75rem;}
+  p:last-child{margin-bottom:0;}
+  ul{color:var(--muted);padding-left:1.5rem;margin-bottom:.75rem;}
+  li{margin-bottom:.4rem;}
+  .highlight-box{background:radial-gradient(ellipse 80% 120% at 0% 50%,rgba(243,188,120,.3),rgba(243,188,120,0) 70%),#f8eddb;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1.25rem 1.5rem;margin:1.4rem 0 .2rem;}
+  .highlight-box p{margin-bottom:0;font-style:italic;font-family:var(--serif);font-size:1.3rem;line-height:1.5;color:#3a2b1c;}
+  .badge{display:inline-block;background:var(--gold);color:#fff8ee;font-family:Arial,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.25rem .75rem;border-radius:9999px;margin-bottom:.9rem;}
+  .badge.green{background:#4a7c59;}
+  .update{font-family:Arial,sans-serif;font-size:.75rem;color:#a89b87;margin-top:2.5rem;text-align:center;}
 
-  /* Top bar */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 1.25rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .brand {
-    font-family: Georgia, serif;
-    font-size: 1.5rem;
-    letter-spacing: 0.25em;
-    color: var(--gold);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .back-link {
-    font-family: Arial, sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: color 0.2s;
-  }
-  .back-link:hover { color: var(--gold); }
-  .back-link svg { flex-shrink: 0; }
+  footer{background:#120d09;padding:2.2rem 2rem;text-align:center;}
+  footer p{font-family:Arial,sans-serif;font-size:.78rem;color:#b9a98f;margin:0;}
+  footer a{color:var(--gold-light);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
 
-  /* Content */
-  main {
-    flex: 1;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 4rem 2rem 5rem;
-    width: 100%;
-  }
-
-  .page-label {
-    font-family: Arial, sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--gold);
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-  }
-
-  h1 {
-    font-size: clamp(2rem, 5vw, 2.8rem);
-    font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
-    color: var(--text);
-  }
-
-  .intro {
-    color: var(--muted);
-    font-size: 1.1rem;
-    font-style: italic;
-    margin-bottom: 3rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  section {
-    margin-bottom: 2.5rem;
-  }
-
-  h2 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--gold);
-    letter-spacing: 0.05em;
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  p {
-    color: var(--muted);
-    margin-bottom: 0.75rem;
-  }
-
-  p:last-child { margin-bottom: 0; }
-
-  ul {
-    color: var(--muted);
-    padding-left: 1.5rem;
-    margin-bottom: 0.75rem;
-  }
-  li { margin-bottom: 0.4rem; }
-
-  .highlight-box {
-    background: var(--surface);
-    border-left: 3px solid var(--gold);
-    border-radius: 0 8px 8px 0;
-    padding: 1.25rem 1.5rem;
-    margin: 1.5rem 0;
-  }
-  .highlight-box p {
-    margin-bottom: 0;
-    font-style: italic;
-  }
-
-  .badge {
-    display: inline-block;
-    background: var(--gold);
-    color: #fff8ee;
-    font-family: Arial, sans-serif;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.7rem;
-    border-radius: 9999px;
-    margin-bottom: 1rem;
-  }
-
-  .badge.green {
-    background: #4a7c59;
-  }
-
-  /* Footer */
-  footer {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 1.5rem 2rem;
-    text-align: center;
-  }
-  footer p {
-    font-family: Arial, sans-serif;
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin: 0;
-  }
-  footer a {
-    color: var(--gold);
-    text-decoration: none;
-  }
-  footer a:hover { text-decoration: underline; }
-
-  @media (max-width: 600px) {
-    main { padding: 2.5rem 1.25rem 4rem; }
-    header { padding: 1rem 1.25rem; }
+  @media (max-width:600px){
+    .hero{padding:0 1.25rem 8rem;}
+    main{padding:0 1.25rem 4rem;margin-top:-3rem;}
+    section{padding:1.3rem 1.3rem 1.4rem;}
   }
 </style>
 </head>
 <body>
 
+<div class="hero">
 <header>
   <a href="https://irisduym.be/" class="brand">IRIS</a>
   <a href="https://irisduym.be/" class="back-link">
@@ -194,11 +68,15 @@
     Terug naar de website
   </a>
 </header>
-
-<main>
+<div class="hero-inner">
   <p class="page-label">Transparantie &amp; AI-gebruik</p>
   <h1>Eerlijk over hoe ik werk</h1>
   <p class="intro">IRIS is een artistiek project. Ik wil volledig transparant zijn over wie wat doet, omdat eerlijkheid naar mijn publiek voor mij even belangrijk is als de muziek zelf.</p>
+</div>
+</div>
+
+<main>
+  
 
   <section>
     <h2>Wat is IRIS precies?</h2>
@@ -223,9 +101,10 @@
 
   <section>
     <h2>Foto's en afbeeldingen</h2>
-    <span class="badge green">Echte foto's</span>
-    <p>Alle foto's op deze website zijn echte foto's van mij, gemaakt door mezelf of door vrienden en familie. Er worden geen AI-gegenereerde beelden of deepfakes gebruikt.</p>
-    <p>De decoratieve preview-afbeeldingen die op sociale media verschijnen bij het delen van een nummer (de zogenaamde OG-afbeeldingen) zijn samengesteld via een grafisch script dat mijn albumcovers combineert met een opgemaakte achtergrond. Geen AI-beeldgeneratie.</p>
+    <span class="badge green">Eigen foto's</span> <span class="badge">AI-beelden</span>
+    <p>De foto's van mezelf, onder andere in de gallery, zijn echte foto's, gemaakt door mezelf of door vrienden en familie. Ik gebruik geen deepfakes en ik laat mezelf niet door AI nabootsen.</p>
+    <p>De covers van mijn nummers, de mascotte Sunny en een aantal illustraties en sfeerbeelden op deze website zijn wel met AI gemaakt. Ik vermeld dat, hier en waar ik die beelden op sociale media deel.</p>
+    <p>De decoratieve preview-afbeeldingen die op sociale media verschijnen bij het delen van een nummer (de zogenaamde OG-afbeeldingen) zijn samengesteld via een grafisch script dat mijn albumcovers (die zelf met AI zijn gemaakt) combineert met een opgemaakte achtergrond. Het samenstellen zelf gebeurt zonder AI-beeldgeneratie.</p>
   </section>
 
   <section>
@@ -254,7 +133,7 @@
     <p>Heb je vragen over hoe ik werk of over het gebruik van mijn content? Stuur gerust een mail naar <a href="mailto:iris@irisduym.be" style="color: var(--gold);">iris@irisduym.be</a>.</p>
   </section>
 
-  <p style="font-family: Arial, sans-serif; font-size: 0.75rem; color: var(--border); margin-top: 3rem;">Laatste update: augustus 2026</p>
+  <p class="update">Laatste update: december 2026</p>
 </main>
 
 <footer>

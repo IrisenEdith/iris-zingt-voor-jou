@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const songs = [
+  { id: 'i-choose-you-again',          title: 'I Choose You Again',          sub: 'Achtste single',  cover: 'assets/i-choose-you-again.webp',            desc: 'Een liefdesliedje, dit keer in het Engels.' },
   { id: 'dit-ben-ik',                   title: 'Dit ben ik',                   sub: 'Eerste single',   cover: 'assets/dit-ben-ik.webp',                    desc: 'Mijn eerste single. Een eerlijke muzikale kennismaking met wie ik ben.' },
   { id: 'van-alle-mensen',              title: 'Van alle mensen',              sub: 'Tweede single',   cover: 'assets/van-alle-mensen.webp',               desc: 'Over die ene persoon die alles anders maakt.' },
   { id: 'als-het-jou-niet-was-geweest', title: 'Als het jou niet was geweest', sub: 'Derde single',    cover: 'assets/als-het-jou-niet-was-geweest.webp',  desc: 'Een ode aan de mensen die ons vormen.' },

@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const songs = [
+  { id: 'i-choose-you-again',          title: 'I Choose You Again',          sub: 'Achtste single',  desc: 'Een liefdesliedje, dit keer in het Engels. Luister naar de achtste single van IRIS via irisduym.be.' },
   { id: 'dit-ben-ik',                   title: 'Dit ben ik',                   sub: 'Eerste single',   desc: 'Mijn eerste single. Een eerlijke muzikale kennismaking met wie ik ben. Luister nu via irisduym.be.' },
   { id: 'van-alle-mensen',              title: 'Van alle mensen',              sub: 'Tweede single',   desc: 'Van alle mensen koos ik jou. Luister naar de tweede single van IRIS via irisduym.be.' },
   { id: 'als-het-jou-niet-was-geweest', title: 'Als het jou niet was geweest', sub: 'Derde single',    desc: 'Een ode aan de mensen die ons vormen. De derde single van IRIS, nu te beluisteren.' },
